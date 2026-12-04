@@ -364,6 +364,11 @@ h1, h2, h3 { line-height: 1.2; margin: 0; text-wrap: balance; }
 
 /* ---------- Formulació ---------- */
 .form { display: grid; gap: 16px; max-width: 1000px; }
+.form-regles { background: var(--superficie); border: 1px solid var(--linia); border-radius: 10px; padding: 12px 16px; }
+.form-regles summary { font-weight: 700; cursor: pointer; min-height: 32px; display: list-item; }
+.form-regles ol { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 10px; }
+.form-regles .nota { display: block; }
+.form-llista { display: block; margin: 6px 0; font-family: var(--mono); font-weight: 700; letter-spacing: .02em; overflow-wrap: anywhere; }
 .form-dibuix-marc { background: var(--superficie-2); border-radius: 10px; padding: 8px; }
 .form-dibuix { display: block; width: 100%; height: auto; margin: 0 auto; }
 .form-dibuix .fd-linia { stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; }
@@ -3587,13 +3592,27 @@ window.MA_GENERADORS = [
     return h + (F.acabada ? htmlResum() : htmlExercici());
   }
 
+  function htmlRegles() {
+    var li = function (t) { return '<li>' + t + '</li>'; };
+    return '<details class="form-regles" id="form-regles"' + (F.regles ? ' open' : '') + '><summary>Regles bàsiques de formulació (recordatori)</summary><ol>' +
+      li('<strong>Ordre d\'escriptura:</strong> el més electronegatiu va al final. Metall + no metall: primer el metall (NaCl). Dos no metalls: va al final el que surt més tard en aquesta llista:' +
+        '<span class="form-llista">B · Si · C · Sb · As · P · N · H · Te · Se · S · O · I · Br · Cl · F</span>' +
+        '<span class="nota">Truc: recorre els no metalls de la taula grup a grup, d\'esquerra a dreta, i cada grup de baix a dalt; l\'H va entre el grup 15 i el 16. Llista de la IUPAC (2005). Per això s\'escriu OCl₂ i OF₂.</span>') +
+      li('<strong>La suma dels nombres d\'oxidació és zero:</strong> s\'intercanvien com a subíndexs i se simplifiquen. Fe³⁺ + O²⁻ → Fe₂O₃; C⁴⁺ + O²⁻ → C₂O₄ → CO₂.') +
+      li('<strong>El nom es llegeix de dreta a esquerra:</strong> l\'element de la dreta acaba en <em>-ur</em> (clorur, sulfur, hidrur), o <em>òxid</em> si és l\'oxigen, + «de» + l\'element de l\'esquerra.') +
+      li('<strong>Tres nomenclatures:</strong> prefixos (triòxid de diferro; el «mono» del primer element no es posa); nombres d\'oxidació en romans, només si l\'element en té més d\'un (òxid de ferro(III)); nombres de càrrega, només amb metalls (òxid de ferro(3+)).') +
+      li('<strong>Hidrurs i hidràcids:</strong> metall + H: l\'H actua amb −1 (NaH). B, C, Si, N, P, As, Sb + H: l\'H va al final (NH₃, CH₄). Halògens i S, Se, Te: l\'H va primer (HCl, H₂S); en aigua són àcids (àcid clorhídric).') +
+      li('<strong>Hidròxids:</strong> metall + grup OH (−1), entre parèntesis si n\'hi ha més d\'un: Ca(OH)₂, Fe(OH)₃.') +
+      '</ol><p class="nota"><strong>Errors freqüents:</strong> no simplificar (C₂O₄), posar romans quan només hi ha un nombre d\'oxidació (clorur de sodi(I)) i invertir l\'ordre de dos no metalls.</p></details>';
+  }
+
   function pintar() {
     var cont = $('form');
     if (!cont) return;
     var h = '<header class="lema"><p class="eyebrow">Formulació inorgànica</p><h2>De la taula periòdica a la fórmula i al nom</h2>' +
       '<p>Els nombres d\'oxidació diuen com es combinen els elements. Construeix fórmules pas a pas o practica amb el pla de repàs de 5 dies.</p></header>' +
       '<div class="mol-commut"><button type="button" class="boto" data-form-mode="constructor" aria-pressed="' + (F.mode === 'constructor') + '">Constructor de fórmules</button>' +
-      '<button type="button" class="boto" data-form-mode="practica" aria-pressed="' + (F.mode === 'practica') + '">Practica: pla de 5 dies</button></div>';
+      '<button type="button" class="boto" data-form-mode="practica" aria-pressed="' + (F.mode === 'practica') + '">Practica: pla de 5 dies</button></div>' + htmlRegles();
     h += F.mode === 'constructor' ? htmlConstructor() : htmlPractica();
     cont.innerHTML = h;
   }
@@ -3637,6 +3656,7 @@ window.MA_GENERADORS = [
     return false;
   }
 
+  document.addEventListener('toggle', function (ev) { if (ev.target && ev.target.id === 'form-regles') F.regles = ev.target.open; }, true);
   document.addEventListener('input', function (ev) { if (ev.target && ev.target.id === 'form-resposta') F.resposta = ev.target.value; });
   document.addEventListener('keydown', function (ev) {
     if ((ev.key === 'Enter' || ev.keyCode === 13) && ev.target && ev.target.id === 'form-resposta') { ev.preventDefault(); F.resposta = ev.target.value; comprovar(); }
