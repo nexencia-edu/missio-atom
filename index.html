@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="ca">
 <head>
@@ -103,7 +102,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0; text-wrap: balance; }
 }
 .peu p { margin: 0; }
 .peu-marca { font-weight: 800; letter-spacing: .2em; color: var(--text); }
-.pestanyes { display: flex; gap: 6px; }
+.pestanyes { display: flex; flex-wrap: wrap; gap: 6px; }
 .pestanya {
   border: 1px solid var(--linia); background: var(--superficie); border-radius: var(--radi);
   padding: 10px 16px; min-height: 44px; font-weight: 600;
@@ -301,6 +300,119 @@ h1, h2, h3 { line-height: 1.2; margin: 0; text-wrap: balance; }
 .reforcos { display: flex; flex-wrap: wrap; gap: 6px; }
 .blocs.estret { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
 
+/* ---------- Massa i mol ---------- */
+.el .m { font-size: .55rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nota-caselles { margin: -10px 0 18px; }
+.boto[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.mol { display: grid; gap: 16px; max-width: 980px; }
+.mol-pas { background: var(--superficie); border: 1px solid var(--linia); border-radius: 10px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.mol-pas > p, .mol-pas .mol-llegenda-casella p { margin: 0; }
+.mol-pas h3 { font-size: 1.08rem; display: flex; align-items: center; gap: 10px; }
+.num-pas { flex: 0 0 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-text); display: inline-flex; align-items: center; justify-content: center; font-size: .95rem; }
+.mol-models, .mol-rapids, .mol-comp, .mol-commut { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.mol-fila { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mol-input { flex: 1 1 170px; width: auto; font-family: var(--mono); font-size: 1.05rem; min-height: 44px; }
+.mol-chip { min-width: 44px; min-height: 44px; border: 1px solid var(--linia); border-radius: var(--radi); font-weight: 700; color: var(--text); }
+.mol-select { min-height: 44px; max-width: 100%; border: 1px solid var(--linia); border-radius: var(--radi); background: var(--superficie); color: var(--text); font: inherit; padding: 0 8px; }
+.mol-comp-el { display: inline-flex; align-items: center; border: 1px solid var(--linia); border-radius: 99px; overflow: hidden; background: var(--superficie-2); }
+.mol-comp-el button { border: 0; background: none; min-width: 42px; min-height: 42px; font-size: 1.25rem; font-weight: 700; }
+.mol-comp-t { padding: 0 2px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mol-formula-gran { font-size: 2.1rem; font-weight: 800; line-height: 1.1; }
+.mol-formula-gran span { font-size: 1rem; font-weight: 500; color: var(--text-suau); }
+.mol-atoms { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.mol-atom { border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: .78rem; border: 1px solid var(--linia); color: var(--text); flex: 0 0 auto; }
+.mol-llegenda-casella { display: grid; gap: 6px; font-size: .92rem; }
+.mk-z { border: 1.5px dashed var(--text-suau); padding: 0 6px; border-radius: 4px; font-size: .8rem; }
+.mk-m { outline: 2px solid var(--focus); padding: 0 6px; border-radius: 4px; font-weight: 700; font-size: .8rem; }
+.mol-caselles { display: flex; flex-wrap: wrap; gap: 10px; }
+.mol-casella { width: 100px; min-height: 108px; border-radius: 8px; border: 1px solid var(--linia); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 4px; line-height: 1.15; color: var(--text); }
+.mol-casella .cz { font-size: .8rem; align-self: flex-start; padding: 0 5px; border: 1.5px dashed var(--text-suau); border-radius: 4px; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.mol-casella .cs { font-size: 1.7rem; font-weight: 800; }
+.mol-casella .cn { font-size: .7rem; }
+.mol-casella .cm { font-size: .92rem; font-weight: 800; margin-top: 4px; padding: 1px 6px; border-radius: 4px; background: var(--superficie); outline: 2px solid var(--focus); font-variant-numeric: tabular-nums; }
+.mol-taula-marc { overflow-x: auto; }
+.mol-taula { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .95rem; }
+.mol-taula th, .mol-taula td { padding: 7px 8px; border-bottom: 1px solid var(--linia); text-align: right; white-space: nowrap; }
+.mol-taula th:first-child, .mol-taula td:first-child { text-align: left; }
+.mol-taula th { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--text-suau); font-weight: 700; white-space: normal; }
+.mol-taula tfoot td { font-weight: 800; border-bottom: 0; border-top: 2px solid var(--text); }
+.mol-barra { display: flex; height: 32px; border-radius: 6px; overflow: hidden; border: 1px solid var(--linia); }
+.mol-barra span { display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; white-space: nowrap; overflow: hidden; color: var(--text); }
+.mol-pont { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+@media (max-width: 640px) { .mol-pont { grid-template-columns: 1fr; } }
+.mol-escala { border: 1px solid var(--linia); border-radius: 10px; padding: 12px; display: grid; gap: 4px; text-align: center; background: var(--superficie-2); }
+.mol-escala p { margin: 0; }
+.mol-gran { font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.mol-fletxa { text-align: center; font-weight: 800; color: var(--accent); }
+.mol-fletxa small { font-weight: 500; color: var(--text-suau); }
+.mol-clau { padding: 12px 14px; border-radius: var(--radi); background: var(--ok-fons); }
+.mol-clau p { margin: 0 0 6px; } .mol-clau p:last-child { margin: 0; }
+.mol-res { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+.mol-res p { margin: 0; }
+.mol-res .pas-calc { font-family: var(--mono); font-size: .86rem; color: var(--text-suau); margin-top: 6px; overflow-wrap: anywhere; }
+.mol-llista { margin: 0; padding-left: 20px; }
+.intro-dib { width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; color: var(--text-suau); }
+.intro-dib text { fill: var(--text); font-family: var(--font); font-size: 18px; }
+.intro-dib text.gran { font-size: 22px; font-weight: 700; }
+.intro-dib text.negreta { font-weight: 700; }
+.dib-cirera { fill: #c0392b; } .dib-taronja { fill: #f39c12; } .dib-h { fill: #4a90d9; } .dib-o { fill: #e4572e; }
+.dib-caixa { fill: var(--superficie-2); stroke: var(--linia); stroke-width: 1.5; }
+.dib-gas { fill: none; stroke: var(--text-suau); stroke-width: 2.5; }
+.dib-fletxa { stroke: var(--text-suau); stroke-width: 2.5; fill: none; }
+.intro-text { font-size: 1.1rem; line-height: 1.6; max-width: 65ch; margin: 0 auto; }
+.intro-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Formulació ---------- */
+.form { display: grid; gap: 16px; max-width: 1000px; }
+.form-dibuix-marc { background: var(--superficie-2); border-radius: 10px; padding: 8px; }
+.form-dibuix { display: block; width: 100%; height: auto; margin: 0 auto; }
+.form-dibuix .fd-linia { stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; }
+.form-dibuix .fd-fletxa, .form-dibuix .fd-punt { fill: var(--text); }
+.form-dibuix .fd-unitat { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.elec { display: grid; gap: 16px; max-width: 980px; }
+.elec h2 { margin: 0; font-size: 1.2rem; }
+.elec-caixes { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: flex-end; }
+.elec-sub { display: flex; flex-direction: column; gap: 4px; }
+.elec .caixa { width: 44px; height: 48px; font-size: 1.4rem; }
+.elec-sub.extra .caixa { border-style: dashed; }
+.elec-sub.fantasma .caixa { border-style: dashed; opacity: .4; }
+.elec-no { font-size: .78rem; color: var(--error); }
+@media (prefers-reduced-motion: no-preference) { .caixa.nou { animation: elec-pop .4s ease-out; } }
+@keyframes elec-pop { 0% { transform: scale(1.35); background: var(--ok-fons); } 100% { transform: scale(1); } }
+.elec-dades { display: flex; flex-wrap: wrap; gap: 8px; }
+.elec-xip { display: inline-block; padding: 6px 12px; border-radius: 99px; background: var(--superficie-2); font-weight: 600; font-size: .88rem; }
+.elec-xip.para { background: var(--avis-fons); color: var(--avis-text); }
+.elec-xip.estable { background: var(--ok-fons); color: var(--ok); }
+.elec-rapids { display: flex; flex-wrap: wrap; gap: 6px; }
+.elec-rapids .boto { min-width: 52px; padding: 8px 12px; }
+.elec-sel select { min-height: 44px; font-size: 1rem; padding: 6px 10px; border-radius: var(--radi); border: 1px solid var(--linia); background: var(--superficie); color: var(--text); max-width: 100%; }
+.elec-msg { background: var(--superficie-2); border-radius: var(--radi); padding: 10px 14px; }
+.elec-io { font-size: 1.3rem; font-weight: 700; margin: 0; }
+.elec-valencies { font-size: 1.05rem; }
+.elec-compara { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.elec-cas { border: 1px solid var(--linia); border-radius: 10px; padding: 12px; display: grid; gap: 8px; }
+.form-taula { display: grid; grid-template-columns: repeat(18, minmax(36px, 1fr)); gap: 3px; min-width: 660px; }
+.f-el { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 56px; padding: 3px 1px; border: 1px solid transparent; border-radius: 4px; line-height: 1.1; color: var(--text); }
+.f-el .fs { font-size: 1.05rem; font-weight: 800; }
+.f-el .fo { font-size: .6rem; font-variant-numeric: tabular-nums; text-align: center; }
+.f-el[aria-pressed="true"] { border: 2px solid var(--text); box-shadow: 0 0 0 2px var(--focus); }
+.f-oh { background: var(--superficie-2); border: 1px dashed var(--text-suau); }
+.form-slots { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 1.1rem; }
+.form-slot { min-width: 96px; min-height: 44px; padding: 6px 12px; border-radius: var(--radi); border: 1.5px dashed var(--linia); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.form-slot.ple { border-style: solid; border-color: var(--accent); }
+.form-ions { font-size: 1.5rem; font-weight: 800; margin: 4px 0 0; }
+.form-passos { margin: 0; padding-left: 22px; display: grid; gap: 12px; }
+.form-passos li > strong:first-child { display: block; }
+.form-gran { font-size: 1.5rem; font-weight: 800; margin: 4px 0 0; }
+.form-expl { display: grid; gap: 8px; }
+.form-expl p { margin: 0; }
+.form-noms th, .form-noms td { text-align: left !important; white-space: normal; }
+.form-noms th { width: 40%; }
+.dies { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+.dia[aria-pressed="true"] { border: 2px solid var(--accent); background: var(--superficie-2); }
+.form-q { font-size: 2rem; font-weight: 800; margin: 0; }
+.form-q.nom { font-size: 1.3rem; }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
 </style>
@@ -312,11 +424,14 @@ h1, h2, h3 { line-height: 1.2; margin: 0; text-wrap: balance; }
     <div class="marca">
       <p class="segell"><span class="segell-nom">NEXÈNCIA</span><span class="segell-lema">Preguntes que importen</span></p>
       <h1 class="titol-app">Missió Àtom</h1>
-      <p class="descripcio-app">Taula periòdica i reptes de química · ESO</p>
+      <p class="descripcio-app">Taula periòdica, formulació, massa i mol · ESO</p>
     </div>
     <nav class="pestanyes" role="tablist" aria-label="Seccions">
       <button class="pestanya" role="tab" id="tab-taula" aria-selected="true" aria-controls="vista-taula" data-vista="taula">Taula periòdica</button>
       <button class="pestanya" role="tab" id="tab-missions" aria-selected="false" aria-controls="vista-missions" data-vista="missions">Preguntes que importen</button>
+      <button class="pestanya" role="tab" id="tab-mol" aria-selected="false" aria-controls="vista-mol" data-vista="mol">Massa i mol</button>
+      <button class="pestanya" role="tab" id="tab-form" aria-selected="false" aria-controls="vista-form" data-vista="form">Formulació</button>
+      <button class="pestanya" role="tab" id="tab-elec" aria-selected="false" aria-controls="vista-elec" data-vista="elec">Electrons i valències</button>
     </nav>
     <div class="marcador" id="marcador" aria-live="polite"><strong id="m-punts">0</strong> punts · <strong id="m-nivell">Explorador</strong></div>
   </header>
@@ -498,6 +613,18 @@ h1, h2, h3 { line-height: 1.2; margin: 0; text-wrap: balance; }
         <div id="missions"></div>
         <aside class="panell" id="panell"></aside>
       </div>
+    </section>
+
+    <section id="vista-mol" role="tabpanel" aria-labelledby="tab-mol" hidden>
+      <div class="mol" id="mol"></div>
+    </section>
+
+    <section id="vista-form" role="tabpanel" aria-labelledby="tab-form" hidden>
+      <div class="form" id="form"></div>
+    </section>
+
+    <section id="vista-elec" role="tabpanel" aria-labelledby="tab-elec" hidden>
+      <div class="elec" id="elec"></div>
     </section>
   </main>
 
@@ -2274,6 +2401,1531 @@ window.MA_GENERADORS = [
 
 </script>
 <script>
+/* mol.js */
+/* MISSIÓ ÀTOM — Massa i mol
+   L'alumne construeix una molècula, llegeix les masses atòmiques a la taula,
+   calcula la massa molecular i entén el pas d'una molècula (u) a un mol (g).
+   Detecta dos errors habituals: sumar Z en lloc de la massa i oblidar els subíndexs.
+   ES5 per compatibilitat amb iPads antics. */
+(function () {
+  'use strict';
+  var C = window.MA_CIENCIA;
+  if (!C) return;
+  var T = C.taula;
+
+  var NA = 6.02214076e23, UG = 1.66053907e-24;
+  var NA_TXT = '6,022 · 10²³';
+  var ARROD = { Cl: 35.5, Cu: 63.5 };
+  var RAPIDS = ['H', 'C', 'N', 'O', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'K', 'Ca', 'Fe', 'Cu'];
+  var MODELS = [
+    { f: 'H2O', nom: 'aigua' }, { f: 'O2', nom: 'oxigen' }, { f: 'CO2', nom: 'diòxid de carboni' },
+    { f: 'CH4', nom: 'metà' }, { f: 'NH3', nom: 'amoníac' }, { f: 'NaCl', nom: 'sal de cuina' },
+    { f: 'C2H5OH', nom: 'etanol' }, { f: 'C6H12O6', nom: 'glucosa' }, { f: 'CaCO3', nom: 'carbonat de calci' },
+    { f: 'NaHCO3', nom: 'bicarbonat de sodi' }, { f: 'H2SO4', nom: 'àcid sulfúric' },
+    { f: 'Ca(OH)2', nom: 'hidròxid de calci' }, { f: 'C8H10N4O2', nom: 'cafeïna' }
+  ];
+  var METALLS = { alc: 1, alt: 1, tra: 1, lan: 1, act: 1, pos: 1 };
+
+  var S = {
+    ordre: [], n: {}, text: '', nom: '', entrada: '', error: '',
+    arrod: false, repte: false, revelat: false, resposta: '', comprovat: null, intents: 0,
+    quantitat: '', unitat: 'g', intro: 0, introObert: true
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function sub(n) { return String(n).replace(/\d/g, function (d) { return '₀₁₂₃₄₅₆₇₈₉'.charAt(+d); }); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function dec(x, d) {
+    var s = x.toFixed(d);
+    if (d > 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s.replace('.', ',');
+  }
+  function sci(x, d) {
+    if (!isFinite(x) || x <= 0) return '0';
+    var e = Math.floor(Math.log(x) / Math.LN10), m = x / Math.pow(10, e);
+    if (+m.toFixed(d) >= 10) { m = m / 10; e++; }
+    return m.toFixed(d).replace('.', ',') + ' · 10' + C.superindex(e);
+  }
+  function fmtNum(x) {
+    if (x === 0) return '0';
+    if (x >= 0.001 && x < 1e6) return dec(x, x < 1 ? 4 : 3);
+    return sci(x, 3);
+  }
+  function llegirNum(t) {
+    var v = parseFloat(String(t).replace(/\s/g, '').replace(',', '.'));
+    return isNaN(v) ? null : v;
+  }
+  // «de» o «d'» segons com es pronuncia la primera lletra (H = hac, O, N = ena...)
+  function de(text, pla) { return ('AEIOUHFLMNRSXaeiouàèéíòóúh'.indexOf(String(pla).charAt(0)) >= 0 ? 'd\'' : 'de ') + text; }
+
+  function valor(e) { return parseFloat(String(e.massa).replace(/[\[\]]/g, '')); }
+  function massaRodona(e) { return ARROD[e.simbol] || Math.round(valor(e)); }
+  function massaAt(e) { return S.arrod ? massaRodona(e) : valor(e); }
+  function nd() { return S.arrod ? 1 : 3; }
+
+  // ---------- Fórmules ----------
+  function parse(f) {
+    f = String(f).replace(/[₀-₉]/g, function (c) { return String(c.charCodeAt(0) - 8320); }).replace(/\s+/g, '');
+    if (!f) throw new Error('Escriu una fórmula, per exemple H2O.');
+    var pila = [{ ordre: [], n: {} }], i = 0;
+    function num() {
+      var m = /^\d+/.exec(f.slice(i));
+      if (!m) return 1;
+      i += m[0].length;
+      var k = parseInt(m[0], 10);
+      if (k === 0) throw new Error('Un subíndex no pot ser 0.');
+      return k;
+    }
+    function posar(g, s, k) { if (!g.n[s]) { g.n[s] = 0; g.ordre.push(s); } g.n[s] += k; }
+    while (i < f.length) {
+      var c = f.charAt(i);
+      if (c === '(') { pila.push({ ordre: [], n: {} }); i++; }
+      else if (c === ')') {
+        i++;
+        if (pila.length < 2) throw new Error('Hi ha un parèntesi de tancament sobrant.');
+        var g = pila.pop(), k = num();
+        g.ordre.forEach(function (s) { posar(pila[pila.length - 1], s, g.n[s] * k); });
+      } else if (/[A-Z]/.test(c)) {
+        var s = c; i++;
+        if (/[a-z]/.test(f.charAt(i))) { s += f.charAt(i); i++; }
+        if (!T.perSimbol[s]) throw new Error('«' + s + '» no és el símbol de cap element. Recorda: primera lletra majúscula i segona minúscula (Co és cobalt; CO és carboni i oxigen).');
+        posar(pila[pila.length - 1], s, num());
+      } else {
+        throw new Error('No entenc el caràcter «' + c + '». Fes servir símbols d\'elements, números i parèntesis.');
+      }
+    }
+    if (pila.length !== 1) throw new Error('Falta tancar un parèntesi.');
+    return pila[0];
+  }
+
+  function formulaPla() { return S.ordre.map(function (s) { return s + (S.n[s] > 1 ? S.n[s] : ''); }).join(''); }
+  function textFormula() { return esc(S.text || formulaPla()).replace(/\d+/g, sub); }
+  function totalAtoms() { return S.ordre.reduce(function (t, s) { return t + S.n[s]; }, 0); }
+  function esIonic() {
+    var met = false, nomet = false;
+    S.ordre.forEach(function (s) {
+      var f = T.perSimbol[s].familia;
+      if (METALLS[f]) met = true; else if (f === 'nom' || f === 'hal') nomet = true;
+    });
+    return met && nomet;
+  }
+  function terme() { if (totalAtoms() === 1) return 'massa atòmica'; return esIonic() ? 'massa fórmula' : 'massa molecular'; }
+  function unitats() {
+    if (totalAtoms() === 1) return ['àtom', 'àtoms', 'Un'];
+    return esIonic() ? ['unitat fórmula', 'unitats fórmula', 'Una'] : ['molècula', 'molècules', 'Una'];
+  }
+  function calcul() {
+    var files = S.ordre.map(function (s) {
+      var e = T.perSimbol[s], m = massaAt(e);
+      return { e: e, k: S.n[s], m: m, t: m * S.n[s] };
+    });
+    return { files: files, M: files.reduce(function (t, f) { return t + f.t; }, 0) };
+  }
+
+  // ---------- Accions ----------
+  function reset() { S.revelat = false; S.resposta = ''; S.comprovat = null; S.intents = 0; }
+
+  function carregar(f, nom) {
+    S.entrada = String(f || '');
+    try {
+      var g = parse(f);
+      S.ordre = g.ordre; S.n = g.n; S.text = String(f).replace(/\s+/g, ''); S.nom = nom || ''; S.error = '';
+    } catch (err) { S.error = err.message; }
+    reset(); pintar();
+  }
+
+  function afegir(s, k) {
+    if (!T.perSimbol[s]) return;
+    if (!S.n[s]) { S.n[s] = 0; S.ordre.push(s); }
+    S.n[s] += k;
+    if (S.n[s] <= 0) { delete S.n[s]; S.ordre.splice(S.ordre.indexOf(s), 1); }
+    S.text = ''; S.nom = ''; S.error = ''; S.entrada = formulaPla();
+    reset(); pintar();
+  }
+
+  function comprovar() {
+    var v = llegirNum(S.resposta);
+    if (v === null) { S.comprovat = 'buit'; pintar(); return; }
+    S.intents++;
+    var c = calcul(), tol = Math.max(0.06, c.M * 0.003);
+    var Mrod = 0, sumZ = 0, una = 0, unaR = 0, hiHaSub = false;
+    S.ordre.forEach(function (s) {
+      var e = T.perSimbol[s], k = S.n[s];
+      Mrod += massaRodona(e) * k; sumZ += e.z * k; una += massaAt(e); unaR += massaRodona(e);
+      if (k > 1) hiHaSub = true;
+    });
+    if (Math.abs(v - c.M) <= tol || Math.abs(v - Mrod) <= tol) { S.comprovat = 'ok'; S.revelat = true; }
+    else if (Math.abs(v - sumZ) < 0.5 && Math.abs(sumZ - c.M) > 1) S.comprovat = 'z';
+    else if (hiHaSub && (Math.abs(v - una) <= tol || Math.abs(v - unaR) <= tol)) S.comprovat = 'sub';
+    else S.comprovat = 'ko';
+    pintar();
+  }
+
+  var MISSATGES = {
+    ok: ['ok', 'Correcte!', 'Has multiplicat cada massa atòmica pel seu nombre d\'àtoms i ho has sumat tot.'],
+    z: ['ko', 'Has sumat els nombres atòmics (Z).', 'Z compta protons i és el número enter de dalt de la casella. Per calcular la massa necessites la massa atòmica: el número amb decimals de sota.'],
+    sub: ['ko', 'T\'has oblidat dels subíndexs.', 'Has comptat cada element una sola vegada. El subíndex indica quants àtoms n\'hi ha: multiplica la massa atòmica per aquest número.'],
+    ko: ['ko', 'Encara no.', 'Revisa el pas 2: per a cada element, massa atòmica × nombre d\'àtoms, i després suma-ho tot.'],
+    buit: ['ko', 'Falta la resposta.', 'Escriu un número. Pots fer servir la coma decimal.'],
+    sol: ['ok', 'Aquí tens la solució.', 'Repassa cada multiplicació i prova-ho amb una altra molècula.']
+  };
+  function htmlMissatge() {
+    var m = MISSATGES[S.comprovat];
+    if (!m) return '';
+    return '<div class="feedback ' + m[0] + '" role="status"><p class="veredicte">' + m[1] + '</p><p>' + m[2] + '</p></div>';
+  }
+
+  // ---------- Pintar ----------
+  function htmlConstruir() {
+    var h = '<section class="mol-pas"><h3><span class="num-pas">1</span> Construeix la molècula</h3>' +
+      '<p class="nota">Tria un exemple, escriu la fórmula o afegeix els àtoms un a un.</p><div class="mol-models">';
+    MODELS.forEach(function (m, i) {
+      h += '<button type="button" class="enllac-el" data-model="' + i + '"' + (S.text === m.f ? ' aria-pressed="true"' : '') + '>' +
+        '<strong>' + esc(m.f).replace(/\d+/g, sub) + '</strong> · ' + esc(m.nom) + '</button>';
+    });
+    h += '</div><div class="mol-fila"><input id="mol-formula" class="camp-text mol-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Escriu la fórmula. Ex.: H2SO4, Ca(OH)2" aria-label="Fórmula" value="' + esc(S.entrada) + '">' +
+      '<button type="button" class="boto primari" id="mol-construir">Construir</button></div>';
+    if (S.error) h += '<p class="avis">' + esc(S.error) + '</p>';
+    h += '<div class="mol-rapids"><span class="etiq-camp">Afegeix un àtom:</span>';
+    RAPIDS.forEach(function (s) {
+      var e = T.perSimbol[s];
+      h += '<button type="button" class="mol-chip" style="background:var(--f-' + e.familia + ')" data-mol-mes="' + s + '" aria-label="Afegir un àtom ' + esc(de(e.nom, e.nom)) + '">' + s + '</button>';
+    });
+    h += '<select id="mol-select" class="mol-select" aria-label="Qualsevol element"><option value="">Un altre element…</option>';
+    T.llista.forEach(function (e) { h += '<option value="' + e.simbol + '">' + e.simbol + ' · ' + esc(e.nom) + '</option>'; });
+    h += '</select><button type="button" class="boto" id="mol-afegir-sel">Afegir</button></div>';
+    if (S.ordre.length) {
+      h += '<div class="mol-comp"><span class="etiq-camp">La teva molècula:</span>';
+      S.ordre.forEach(function (s) {
+        h += '<span class="mol-comp-el"><button type="button" data-mol-menys="' + s + '" aria-label="Treure un àtom de ' + s + '">−</button>' +
+          '<span class="mol-comp-t"><strong>' + s + '</strong> × ' + S.n[s] + '</span>' +
+          '<button type="button" data-mol-mes="' + s + '" aria-label="Afegir un àtom de ' + s + '">+</button></span>';
+      });
+      h += '<button type="button" class="boto" id="mol-buidar">Buidar</button></div>';
+    } else {
+      h += '<p class="nota">Encara no hi ha cap àtom.</p>';
+    }
+    return h + '</section>';
+  }
+
+  function htmlCaselles() {
+    var h = '<section class="mol-pas"><h3><span class="num-pas">2</span> Busca les masses a la taula periòdica</h3>' +
+      '<p>Cada casella de la taula té dos números. Per calcular la massa només en necessites un:</p>' +
+      '<div class="mol-llegenda-casella">' +
+      '<p><span class="mk-z">a dalt</span> <strong>Nombre atòmic (Z)</strong>: quants protons té l\'àtom. És un nombre enter i <em>no</em> serveix per calcular la massa.</p>' +
+      '<p><span class="mk-m">a baix</span> <strong>Massa atòmica</strong>: la massa d\'un àtom en unitats de massa atòmica (u). <strong>És el número que necessites.</strong></p></div>' +
+      '<div class="mol-caselles">';
+    S.ordre.forEach(function (s) {
+      var e = T.perSimbol[s];
+      var mt = S.arrod ? dec(massaRodona(e), 1) : e.massa.replace('.', ',');
+      h += '<button type="button" class="mol-casella" style="background:var(--f-' + e.familia + ')" data-obrir="' + e.z + '" aria-label="' + esc(e.nom) + ': Z ' + e.z + ', massa atòmica ' + mt + ' u. Obrir la fitxa">' +
+        '<span class="cz">' + e.z + '</span><span class="cs">' + e.simbol + '</span><span class="cn">' + esc(e.nom) + '</span><span class="cm">' + mt + '</span></button>';
+    });
+    h += '</div>';
+    if (S.arrod) h += '<p class="nota">Ara fas servir masses arrodonides, com als llibres d\'ESO (el clor i el coure es deixen amb un decimal: 35,5 i 63,5).</p>';
+    h += '<p class="nota">Per què hi ha decimals, si un protó i un neutró pesen gairebé 1 u cadascun? Perquè la massa atòmica és la mitjana dels isòtops que hi ha a la natura. Per exemple, el clor és una barreja de clor-35 i clor-37, i la mitjana dona 35,45.</p>' +
+      '<p class="nota">Toca una casella per veure la fitxa a la taula. La taula periòdica també mostra la massa atòmica a cada casella.</p>';
+    return h + '</section>';
+  }
+
+  function htmlCalcul() {
+    var c = calcul(), visible = !S.repte || S.revelat, u = unitats(), tot = totalAtoms();
+    var h = '<section class="mol-pas"><h3><span class="num-pas">3</span> Calcula la ' + terme() + '</h3>' +
+      '<div class="mol-commut">' +
+      '<button type="button" class="boto" id="mol-arrod" aria-pressed="' + S.arrod + '">Masses arrodonides (com al llibre)</button>' +
+      '<button type="button" class="boto" id="mol-repte" aria-pressed="' + S.repte + '">Calcula-ho tu primer</button>' +
+      '<button type="button" class="boto" id="mol-atzar">Repte: molècula a l\'atzar</button></div>' +
+      '<p class="mol-formula-gran">' + textFormula() + (S.nom ? ' <span>' + esc(S.nom) + '</span>' : '') + '</p>';
+
+    if (tot === 1) h += '<p class="avis">Has posat un sol àtom. La seva massa és la massa atòmica de l\'element.</p>';
+    else if (esIonic()) h += '<p class="avis"><strong>Compost iònic.</strong> Està format per ions (metall i no metall) units en una xarxa cristal·lina, no per molècules separades. Per això es parla de <em>massa fórmula</em>: la massa d\'una unitat ' + textFormula() + '. El càlcul és el mateix.</p>';
+
+    // Dibuix dels àtoms: la mida creix amb la massa
+    var atoms = [], MAX = 40;
+    S.ordre.forEach(function (s) { for (var i = 0; i < S.n[s] && atoms.length < MAX; i++) atoms.push(T.perSimbol[s]); });
+    h += '<div class="mol-atoms" aria-hidden="true">';
+    atoms.forEach(function (e) {
+      var w = Math.min(60, Math.round(22 + 3.2 * Math.sqrt(valor(e))));
+      h += '<span class="mol-atom" style="width:' + w + 'px;height:' + w + 'px;background:var(--f-' + e.familia + ')">' + e.simbol + '</span>';
+    });
+    h += '</div><p class="nota">' + tot + (tot === 1 ? ' àtom' : ' àtoms') + (tot > MAX ? ' (se\'n dibuixen ' + MAX + ')' : '') +
+      '. Com més massa té un àtom, més gran el dibuixem (no és la mida real).</p>';
+
+    h += '<p class="nota">Per a cada element: <strong>massa atòmica × nombre d\'àtoms</strong>. Després, suma-ho tot.</p>' +
+      '<div class="mol-taula-marc"><table class="mol-taula"><thead><tr><th>Element</th><th>Àtoms</th><th>Massa atòmica (u)</th><th>Massa que aporta (u)</th></tr></thead><tbody>';
+    c.files.forEach(function (f) {
+      h += '<tr><td><strong>' + f.e.simbol + '</strong> ' + esc(f.e.nom) + '</td><td>' + f.k + '</td><td>' + dec(f.m, nd()) + '</td><td>' +
+        (visible ? f.k + ' × ' + dec(f.m, nd()) + ' = <strong>' + dec(f.t, nd()) + '</strong>' : '?') + '</td></tr>';
+    });
+    h += '</tbody><tfoot><tr><td colspan="3">' + cap(terme()) + ' (suma)</td><td>' + (visible ? dec(c.M, nd()) + ' u' : '?') + '</td></tr></tfoot></table></div>';
+
+    if (!visible) {
+      h += '<div class="justificacio"><label class="etiq-camp" for="mol-resposta">La meva ' + terme() + ' (u)</label>' +
+        '<div class="mol-fila"><input id="mol-resposta" class="camp-text mol-input" inputmode="decimal" autocomplete="off" value="' + esc(S.resposta) + '">' +
+        '<button type="button" class="boto primari" id="mol-comprovar">Comprovar</button>' +
+        (S.intents >= 2 ? '<button type="button" class="boto" id="mol-solucio">Veure la solució</button>' : '') + '</div>' +
+        htmlMissatge() + '</div>';
+      return h + '</section>';
+    }
+    h += htmlMissatge();
+
+    // Composició en massa
+    if (c.files.length > 1) {
+      var parts = [], mesAtoms = c.files[0], mesMassa = c.files[0];
+      h += '<p><strong>Quin element pesa més dins la ' + u[0] + '?</strong></p><div class="mol-barra" role="img" aria-label="Composició en massa">';
+      c.files.forEach(function (f) {
+        var p = f.t / c.M * 100;
+        if (f.k > mesAtoms.k) mesAtoms = f;
+        if (f.t > mesMassa.t) mesMassa = f;
+        parts.push(f.e.simbol + ': ' + dec(p, 1) + ' %');
+        h += '<span style="width:' + p.toFixed(2) + '%;background:var(--f-' + f.e.familia + ')">' + (p >= 12 ? f.e.simbol + ' ' + dec(p, 1) + ' %' : (p >= 4 ? f.e.simbol : '')) + '</span>';
+      });
+      h += '</div><p class="nota">' + parts.join(' · ') + '.' +
+        (mesAtoms !== mesMassa ? ' Fixa\'t: hi ha més àtoms ' + de(mesAtoms.e.nom, mesAtoms.e.nom) + ', però el que aporta més massa és el ' + mesMassa.e.nom + '.' : '') + '</p>';
+    }
+    return h + '</section>';
+  }
+
+  function htmlMol() {
+    var c = calcul(), u = unitats(), f = textFormula(), Mt = dec(c.M, nd()), pla = S.text || formulaPla();
+    return '<section class="mol-pas"><h3><span class="num-pas">4</span> ' + (u[2] === 'Un' ? 'D\'un ' : 'D\'una ') + u[0] + ' a un mol</h3>' +
+      '<div class="mol-pont">' +
+        '<div class="mol-escala"><p class="eyebrow">' + u[2] + ' ' + u[0] + '</p><p>' + f + '</p><p class="mol-gran">' + Mt + ' u</p>' +
+          '<p class="nota">= ' + sci(c.M * UG, 2) + ' g. Impossible de pesar amb cap balança.</p></div>' +
+        '<div class="mol-fletxa">× ' + NA_TXT + '<br><small>nombre d\'Avogadro (Nₐ)</small></div>' +
+        '<div class="mol-escala"><p class="eyebrow">Un mol</p><p>' + NA_TXT + ' ' + u[1] + '</p><p class="mol-gran">' + Mt + ' g</p>' +
+          '<p class="nota">Això sí que es pot pesar: posa ' + Mt + ' g a la balança.</p></div>' +
+      '</div>' +
+      '<div class="mol-clau"><p><strong>El mateix número, una altra unitat.</strong> ' + u[2] + ' ' + u[0] + ' ' + de(f, pla) + ' té una massa de ' + Mt + ' u. ' +
+        'Un mol en té ' + Mt + ' g. Per això la massa molar és <strong>M = ' + Mt + ' g/mol</strong>.</p>' +
+        '<p>No és casualitat: el mol s\'ha triat perquè ' + NA_TXT + ' vegades 1 u faci 1 g.</p></div>' +
+      '<p><strong>Un mol és com una dotzena.</strong> Una dotzena són 12 coses; un mol són ' + NA_TXT + ' coses. Una dotzena d\'ous pesa més que una dotzena de cireres, tot i que n\'hi ha 12 de cada. Igualment, un mol de CO₂ (44 g) pesa més que un mol d\'H₂O (18 g), tot i tenir el mateix nombre de molècules.</p>' +
+      '<p class="nota">Quant és ' + NA_TXT + '? Si comptessis una molècula per segon, sense parar, trigaries uns 19.000 bilions d\'anys a comptar-ne un mol: més d\'un milió de vegades l\'edat de l\'univers.</p>' +
+      '</section>';
+  }
+
+  function htmlResultats() {
+    var c = calcul(), M = c.M, q = llegirNum(S.quantitat), u = unitats(), n, m, h = '';
+    if (q === null || q <= 0) return '<p class="nota">Escriu una quantitat per saber quants mols i quantes ' + u[1] + ' hi ha.</p>';
+    if (S.unitat === 'g') {
+      m = q; n = m / M;
+      h += '<p class="pas-calc">n = m ÷ M = ' + dec(m, 3) + ' g ÷ ' + dec(M, nd()) + ' g/mol</p><p>Quantitat de substància: <strong>' + fmtNum(n) + ' mol</strong></p>';
+    } else {
+      n = q; m = n * M;
+      h += '<p class="pas-calc">m = n × M = ' + fmtNum(n) + ' mol × ' + dec(M, nd()) + ' g/mol</p><p>Massa: <strong>' + fmtNum(m) + ' g</strong></p>';
+    }
+    var N = n * NA;
+    h += '<p class="pas-calc">N = n × Nₐ = ' + fmtNum(n) + ' mol × ' + NA_TXT + ' /mol</p><p>Nombre ' + de(u[1], u[1]) + ': <strong>' + sci(N, 3) + '</strong></p>';
+    if (totalAtoms() > 1) {
+      h += '<p class="pas-calc">Àtoms de cada element = N × nombre d\'àtoms a la fórmula</p><ul class="mol-llista">';
+      S.ordre.forEach(function (s) {
+        var e = T.perSimbol[s];
+        h += '<li>' + cap(e.nom) + ' (' + s + '): ' + S.n[s] + ' × ' + sci(N, 3) + ' = <strong>' + sci(N * S.n[s], 3) + '</strong> àtoms</li>';
+      });
+      h += '</ul>';
+    }
+    return h;
+  }
+
+  function htmlCalculadora() {
+    var u = unitats();
+    return '<section class="mol-pas"><h3><span class="num-pas">5</span> Calculadora: grams, mols i ' + u[1] + '</h3>' +
+      '<p class="nota">Escriu una quantitat ' + de(textFormula(), S.text || formulaPla()) + ' i tria si són grams o mols.</p>' +
+      '<div class="mol-fila"><input id="mol-quantitat" class="camp-text mol-input" inputmode="decimal" autocomplete="off" placeholder="Ex.: 36" aria-label="Quantitat" value="' + esc(S.quantitat) + '">' +
+      '<button type="button" class="boto" data-mol-unitat="g" aria-pressed="' + (S.unitat === 'g') + '">grams (g)</button>' +
+      '<button type="button" class="boto" data-mol-unitat="mol" aria-pressed="' + (S.unitat === 'mol') + '">mols (mol)</button></div>' +
+      '<div class="mol-res" id="mol-res" aria-live="polite">' + htmlResultats() + '</div></section>';
+  }
+
+  // ---------- Explicació il·lustrada: d'on surt el mol ----------
+  function rengla(n, x0, dx, y, r, cls) { var s = ''; for (var i = 0; i < n; i++) s += '<circle class="' + cls + '" cx="' + (x0 + i * dx) + '" cy="' + y + '" r="' + r + '"/>'; return s; }
+  function tx(x, y, t, cls) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle"' + (cls ? ' class="' + cls + '"' : '') + '>' + t + '</text>'; }
+  function dib(h, c) {
+    return '<svg class="intro-dib" viewBox="0 0 600 ' + h + '" aria-hidden="true"><defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="currentColor"/></marker></defs>' + c + '</svg>';
+  }
+  var INTRO = [
+    { t: 'La idea, amb fruita',
+      svg: dib(290, tx(150, 40, 'Cireres', 'gran') + tx(450, 40, 'Taronges', 'gran') +
+        '<circle class="dib-cirera" cx="150" cy="95" r="11"/><circle class="dib-taronja" cx="450" cy="95" r="36"/>' + tx(300, 103, '× 10', 'gran') +
+        tx(150, 160, '1 cirera = 1 g') + tx(450, 160, '1 taronja = 10 g') +
+        rengla(5, 110, 20, 212, 9, 'dib-cirera') + rengla(5, 370, 40, 212, 18, 'dib-taronja') +
+        tx(150, 268, '5 cireres = 5 g') + tx(450, 268, '5 taronges = 50 g')),
+      text: 'Una taronja pesa 10 vegades més que una cirera. Per això, <strong>1 kg de cireres i 10 kg de taronges tenen el mateix nombre de peces</strong>, encara que no les comptis.' },
+    { t: 'Com sabien quant pesa un àtom comparat amb un altre?',
+      svg: dib(270, '<rect class="dib-caixa" x="210" y="20" width="180" height="64" rx="10"/>' + tx(300, 60, '9 g d\'aigua', 'gran') +
+        '<path class="dib-fletxa" d="M260 86 L165 180" marker-end="url(#fl)"/><path class="dib-fletxa" d="M340 86 L435 180" marker-end="url(#fl)"/>' +
+        tx(300, 150, 'electricitat') +
+        '<rect class="dib-caixa" x="60" y="186" width="200" height="64" rx="10"/>' + tx(160, 226, '1 g d\'hidrogen', 'gran') +
+        '<rect class="dib-caixa" x="340" y="186" width="200" height="64" rx="10"/>' + tx(440, 226, '8 g d\'oxigen', 'gran')),
+      text: 'Ningú no podia pesar un àtom sol. Però sí que podien separar l\'aigua amb electricitat i pesar el que en sortia: <strong>de 9 g d\'aigua surt 1 g d\'hidrogen i 8 g d\'oxigen</strong>. Compte: això encara no vol dir que l\'oxigen pesi 8 vegades més. Depèn de quants àtoms hi ha de cada.' },
+    { t: 'Quants àtoms hi ha de cada?',
+      svg: dib(300, '<rect class="dib-gas" x="110" y="50" width="150" height="200" rx="8"/><rect class="dib-gas" x="340" y="150" width="150" height="100" rx="8"/>' +
+        rengla(2, 160, 50, 85, 9, 'dib-h') + rengla(2, 160, 50, 130, 9, 'dib-h') + rengla(2, 160, 50, 175, 9, 'dib-h') + rengla(2, 160, 50, 220, 9, 'dib-h') +
+        rengla(2, 390, 50, 180, 13, 'dib-o') + rengla(2, 390, 50, 222, 13, 'dib-o') +
+        tx(185, 285, 'Hidrogen: 2 litres') + tx(415, 285, 'Oxigen: 1 litre')),
+      text: 'Quan se separa l\'aigua surt <strong>el doble de volum d\'hidrogen que d\'oxigen</strong>. Avogadro va proposar que volums iguals de gas tenen el mateix nombre de partícules. Per tant, hi ha el doble d\'àtoms d\'hidrogen que d\'oxigen. Per això l\'aigua és H₂O.' },
+    { t: 'Eureka: l\'oxigen pesa 16 vegades més',
+      svg: dib(300, rengla(2, 110, 40, 105, 12, 'dib-h') + tx(130, 165, '2 àtoms d\'H') + tx(130, 198, 'pesen 1 part', 'gran') +
+        '<circle class="dib-o" cx="450" cy="100" r="36"/>' + tx(450, 165, '1 àtom d\'O') + tx(450, 198, 'pesa 8 parts', 'gran') +
+        '<rect class="dib-caixa" x="30" y="222" width="540" height="64" rx="10"/>' + tx(300, 261, '1 H = ½ part → l\'O pesa 8 ÷ ½ = 16 vegades més', 'negreta')),
+      text: 'A l\'aigua hi ha 2 àtoms d\'hidrogen per cada àtom d\'oxigen, i l\'oxigen pesa 8 vegades més que els dos hidrògens junts. Si 2 hidrògens pesen 1 part, un sol hidrogen en pesa ½. Per tant, <strong>un àtom d\'oxigen pesa 16 vegades més que un d\'hidrogen</strong>. Així es van fer les masses de la taula: comparant, sense pesar cap àtom sol.' },
+    { t: 'Ara, com la fruita',
+      svg: dib(300, tx(150, 40, 'Hidrogen', 'gran') + tx(450, 40, 'Oxigen', 'gran') +
+        '<circle class="dib-h" cx="150" cy="95" r="10"/><circle class="dib-o" cx="450" cy="95" r="36"/>' + tx(300, 103, '× 16', 'gran') +
+        tx(150, 160, '1 àtom d\'H = 1 u') + tx(450, 160, '1 àtom d\'O = 16 u') +
+        rengla(5, 110, 20, 200, 7, 'dib-h') + rengla(5, 110, 20, 225, 7, 'dib-h') +
+        rengla(5, 370, 40, 196, 16, 'dib-o') + rengla(5, 370, 40, 234, 16, 'dib-o') +
+        tx(150, 285, '1 g d\'hidrogen') + tx(450, 285, '16 g d\'oxigen')),
+      text: 'Ara és exactament com la fruita: <strong>1 g d\'hidrogen i 16 g d\'oxigen tenen el mateix nombre d\'àtoms</strong>. Encara no sabien quants eren, però sabien que eren els mateixos. La u (unitat de massa atòmica) és, gairebé, la massa d\'un àtom d\'hidrogen.' },
+    { t: 'Neix el mol',
+      svg: dib(300, '<rect class="dib-caixa" x="20" y="20" width="170" height="110" rx="10"/><rect class="dib-caixa" x="215" y="20" width="170" height="110" rx="10"/><rect class="dib-caixa" x="410" y="20" width="170" height="110" rx="10"/>' +
+        tx(105, 65, '1 g d\'H', 'gran') + tx(300, 65, '16 g d\'O', 'gran') + tx(495, 65, '18 g d\'H₂O', 'gran') +
+        tx(105, 100, 'mateix nombre') + tx(300, 100, 'mateix nombre') + tx(495, 100, 'mateix nombre') +
+        '<path class="dib-fletxa" d="M105 132 L105 190" marker-end="url(#fl)"/><path class="dib-fletxa" d="M300 132 L300 190" marker-end="url(#fl)"/><path class="dib-fletxa" d="M495 132 L495 190" marker-end="url(#fl)"/>' +
+        '<rect class="dib-caixa" x="20" y="196" width="560" height="90" rx="10"/>' + tx(300, 233, '= 1 mol', 'gran') + tx(300, 266, '6,022 · 10²³ partícules (es va comptar molt més tard)')),
+      text: 'A aquesta quantitat (tants grams com diu la taula) la van anomenar <strong>mol</strong>. Sempre conté el mateix nombre de partícules. Gairebé 100 anys després es va poder comptar: 6,022 · 10²³. Per això el mol no es va descobrir: <strong>es va triar perquè els grams coincidissin amb els números de la taula</strong>.' }
+  ];
+  function htmlIntro() {
+    if (!S.introObert) {
+      return '<section class="mol-pas"><div class="intro-nav"><strong>D\'on surt el mol?</strong><button type="button" class="boto" id="mol-intro-obre">Mostra l\'explicació</button></div></section>';
+    }
+    var p = INTRO[S.intro], ultim = S.intro === INTRO.length - 1, punts = '';
+    for (var i = 0; i < INTRO.length; i++) punts += i === S.intro ? '● ' : '○ ';
+    return '<section class="mol-pas"><div class="intro-nav"><strong>D\'on surt el mol? · Pas ' + (S.intro + 1) + ' de ' + INTRO.length + '</strong>' +
+      '<button type="button" class="boto" id="mol-intro-tanca">Amaga</button></div>' +
+      '<p class="eyebrow">' + p.t + '</p>' + p.svg + '<p class="intro-text">' + p.text + '</p>' +
+      '<div class="intro-nav"><button type="button" class="boto" data-mol-intro="-1"' + (S.intro === 0 ? ' disabled' : '') + '>Anterior</button>' +
+      '<span class="nota" aria-hidden="true">' + punts + '</span>' +
+      '<button type="button" class="boto primari" data-mol-intro="1">' + (ultim ? 'Ara, construeix una molècula' : 'Següent') + '</button></div></section>';
+  }
+
+  function pintar() {
+    var cont = $('mol');
+    if (!cont) return;
+    var h = '<header class="lema"><p class="eyebrow">Massa i mol</p>' +
+      '<h2>Quant pesa una molècula? I un mol de molècules?</h2>' +
+      '<p>Construeix una molècula, busca les masses a la taula periòdica i descobreix per què el mateix número serveix per a una sola molècula i per a una quantitat que ja es pot pesar.</p></header>';
+    h += htmlIntro() + htmlConstruir();
+    if (S.ordre.length) {
+      h += htmlCaselles() + htmlCalcul();
+      if (!S.repte || S.revelat) h += htmlMol() + htmlCalculadora();
+    }
+    cont.innerHTML = h;
+  }
+
+  // Afegeix la massa atòmica a cada casella de la taula periòdica
+  function marcarTaula() {
+    var botons = document.querySelectorAll('#taula .el[data-z]');
+    for (var i = 0; i < botons.length; i++) {
+      var b = botons[i];
+      if (b.querySelector('.m')) continue;
+      var e = T.perZ[+b.getAttribute('data-z')];
+      if (!e) continue;
+      var sp = document.createElement('span');
+      sp.className = 'm';
+      sp.textContent = e.massa.replace('.', ',');
+      b.appendChild(sp);
+      b.setAttribute('aria-label', e.nom + ', Z ' + e.z + ', massa atòmica ' + e.massa.replace('.', ','));
+    }
+    var ll = $('llegenda');
+    if (ll && !$('nota-caselles')) {
+      var p = document.createElement('p');
+      p.id = 'nota-caselles';
+      p.className = 'nota nota-caselles';
+      p.textContent = 'A cada casella: a dalt, el nombre atòmic (Z); a baix, la massa atòmica (u). Entre claudàtors, el nombre màssic de l\'isòtop més estable.';
+      ll.parentNode.insertBefore(p, ll.nextSibling);
+    }
+  }
+
+  function clic(el) {
+    if (el.hasAttribute('data-mol-intro')) {
+      var d = +el.getAttribute('data-mol-intro');
+      if (S.intro + d >= INTRO.length) S.introObert = false;
+      else S.intro = Math.max(0, S.intro + d);
+      pintar(); return true;
+    }
+    if (el.id === 'mol-intro-obre') { S.introObert = true; S.intro = 0; pintar(); return true; }
+    if (el.id === 'mol-intro-tanca') { S.introObert = false; pintar(); return true; }
+    if (el.hasAttribute('data-model')) { var md = MODELS[+el.getAttribute('data-model')]; if (md) carregar(md.f, md.nom); return true; }
+    if (el.id === 'mol-construir') { var inp = $('mol-formula'); carregar(inp ? inp.value : ''); return true; }
+    if (el.hasAttribute('data-mol-mes')) { afegir(el.getAttribute('data-mol-mes'), 1); return true; }
+    if (el.hasAttribute('data-mol-menys')) { afegir(el.getAttribute('data-mol-menys'), -1); return true; }
+    if (el.id === 'mol-afegir-sel') { var sel = $('mol-select'); if (sel && sel.value) afegir(sel.value, 1); return true; }
+    if (el.id === 'mol-buidar') { S.ordre = []; S.n = {}; S.text = ''; S.nom = ''; S.entrada = ''; S.error = ''; reset(); pintar(); return true; }
+    if (el.id === 'mol-arrod') { S.arrod = !S.arrod; if (!S.revelat) S.comprovat = null; pintar(); return true; }
+    if (el.id === 'mol-repte') { S.repte = !S.repte; reset(); pintar(); return true; }
+    if (el.id === 'mol-atzar') {
+      var opc = MODELS.filter(function (m) { return m.f !== S.text; });
+      var tria = opc[Math.floor(Math.random() * opc.length)];
+      S.repte = true; carregar(tria.f, tria.nom); return true;
+    }
+    if (el.id === 'mol-comprovar') { var r = $('mol-resposta'); if (r) S.resposta = r.value; comprovar(); return true; }
+    if (el.id === 'mol-solucio') { S.revelat = true; S.comprovat = 'sol'; pintar(); return true; }
+    if (el.hasAttribute('data-mol-unitat')) { S.unitat = el.getAttribute('data-mol-unitat'); pintar(); return true; }
+    if (el.hasAttribute('data-afegir-mol')) {
+      afegir(el.getAttribute('data-afegir-mol'), 1);
+      if (window.MA_APP) window.MA_APP.mostrarVista('mol');
+      return true;
+    }
+    return false;
+  }
+
+  document.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (!t || !t.id) return;
+    if (t.id === 'mol-resposta') S.resposta = t.value;
+    else if (t.id === 'mol-formula') S.entrada = t.value;
+    else if (t.id === 'mol-quantitat') { S.quantitat = t.value; var r = $('mol-res'); if (r) r.innerHTML = htmlResultats(); }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.keyCode !== 13) return;
+    var t = ev.target;
+    if (!t) return;
+    if (t.id === 'mol-formula') { ev.preventDefault(); carregar(t.value); }
+    else if (t.id === 'mol-resposta') { ev.preventDefault(); S.resposta = t.value; comprovar(); }
+  });
+
+  window.MA_MOL = { pintar: pintar, clic: clic, carregar: carregar, afegir: afegir, estat: S };
+  try {
+    marcarTaula();
+    carregar('H2O', 'aigua');
+  } catch (err) {
+    if (window.console) console.error('Missió Àtom (mol):', err);
+  }
+})();
+
+</script>
+<script>
+/* form.js */
+/* MISSIÓ ÀTOM — Formulació i nomenclatura inorgànica (4t d'ESO)
+   Segueix les fitxes de classe: nombres d'oxidació, ordre dels elements, intercanvi de valències,
+   simplificació i quatre nomenclatures. Constructor pas a pas + pla de repàs de 5 dies.
+   Convencions de les fitxes: als hidrurs no metàl·lics (BH3, CH4, NH3...) l'hidrogen actua amb -1;
+   als halurs d'oxigen (O5Cl2) s'escriu primer l'oxigen; l'OF2 es forma amb l'oxigen a +2.
+   ES5 per compatibilitat amb iPads antics. */
+(function () {
+  'use strict';
+  var C = window.MA_CIENCIA;
+  if (!C) return;
+  var T = C.taula;
+
+  // Nombres d'oxidació de la fitxa de classe (As i Sb s'afegeixen perquè surten a la taula d'hidrurs)
+  var OX = {
+    H: [-1, 1],
+    Li: [1], Na: [1], K: [1], Rb: [1], Cs: [1],
+    Be: [2], Mg: [2], Ca: [2], Sr: [2], Ba: [2],
+    Fe: [2, 3], Co: [2, 3], Ni: [2, 3], Pt: [2, 4],
+    Cu: [1, 2], Ag: [1], Au: [1, 3], Zn: [2], Cd: [2], Hg: [1, 2],
+    B: [-3, 3], Al: [3],
+    C: [-4, 2, 4], Si: [-4, 4], Sn: [2, 4], Pb: [2, 4],
+    N: [-3, 3, 5], P: [-3, 3, 5], As: [-3, 3, 5], Sb: [-3, 3, 5],
+    O: [-2], S: [-2, 4, 6], Se: [-2, 4, 6], Te: [-2, 4, 6],
+    F: [-1], Cl: [-1, 1, 3, 5, 7], Br: [-1, 1, 3, 5, 7], I: [-1, 1, 3, 5, 7]
+  };
+  var ORDRE = ['B', 'Si', 'C', 'Sb', 'As', 'P', 'N', 'H', 'Te', 'Se', 'S', 'O', 'I', 'Br', 'Cl', 'F'];
+  var HALO = { Cl: 1, Br: 1, I: 1 };
+  var HIDRUR_OX = { B: 3, C: 4, Si: 4, N: 3, P: 3, As: 3, Sb: 3 };
+  var ANIO = { H: 'hidrur', B: 'borur', C: 'carbur', Si: 'silicur', N: 'nitrur', P: 'fosfur', As: 'arsenur', Sb: 'antimonur',
+    O: 'òxid', S: 'sulfur', Se: 'selenur', Te: 'tel·lurur', F: 'fluorur', Cl: 'clorur', Br: 'bromur', I: 'iodur', OH: 'hidròxid' };
+  var HIDRIC = { F: 'fluor', Cl: 'clor', Br: 'brom', I: 'iod', S: 'sulf', Se: 'selen', Te: 'tel·lur' };
+  var TRAD = { NH3: 'Amoníac', CH4: 'Metà', PH3: 'Fosfà', BH3: 'Borà', H2O: 'Aigua' };
+  var PREF = ['', 'mono', 'di', 'tri', 'tetra', 'penta', 'hexa', 'hepta', 'octa'];
+  var ROMA = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+  var METALLS = { alc: 1, alt: 1, tra: 1, lan: 1, act: 1, pos: 1 };
+  var ARROD = { Cl: 35.5, Cu: 63.5 };
+  var TIPUS_NOM = {
+    oxid: 'Òxid', halurO: 'Halur d\'oxigen', hidrurM: 'Hidrur metàl·lic', hidrurNM: 'Hidrur no metàl·lic',
+    hidracid: 'Hidràcid (halur d\'hidrogen)', sal: 'Sal binària (metall + no metall)', nometalls: 'Combinació binària de dos no metalls',
+    hidroxid: 'Hidròxid'
+  };
+  var TIPUS_DIA = { oxid: 1, halurO: 1, hidrurM: 2, hidrurNM: 2, hidracid: 2, sal: 3, nometalls: 3, hidroxid: 4 };
+  var NOMENCLATURES = { prefixos: 'de prefixos multiplicadors', oxidacio: 'de nombres d\'oxidació', carrega: 'de nombres de càrrega', tradicional: 'tradicional' };
+
+  var DIES = [
+    { n: 1, titol: 'Nombres d\'oxidació i òxids', desc: 'Òxids de metalls i de no metalls, i halurs d\'oxigen.', tipus: ['oxid', 'oxid', 'halurO'], ex: ['ox', 'nom', 'formula'] },
+    { n: 2, titol: 'Hidrurs i hidràcids', desc: 'Hidrurs metàl·lics i no metàl·lics, i halurs d\'hidrogen.', tipus: ['hidrurM', 'hidrurNM', 'hidracid'], ex: ['nom', 'formula', 'ox'] },
+    { n: 3, titol: 'Sals binàries i dos no metalls', desc: 'Metall + no metall, i combinacions de dos no metalls.', tipus: ['sal', 'sal', 'nometalls'], ex: ['nom', 'formula', 'ox'] },
+    { n: 4, titol: 'Hidròxids i barreja', desc: 'Hidròxids i exercicis de tots els tipus.', tipus: ['hidroxid', 'hidroxid', 'hidroxid', 'oxid', 'hidrurM', 'hidrurNM', 'hidracid', 'sal', 'nometalls', 'halurO'], ex: ['nom', 'formula'] },
+    { n: 5, titol: 'Repte final: el mar i el CO₂', desc: 'Compostos de l\'acidificació del mar, de tots els tipus, i massa molar.', tipus: ['oxid', 'hidrurM', 'hidrurNM', 'hidracid', 'sal', 'nometalls', 'hidroxid', 'halurO'], ex: ['nom', 'formula', 'massa'], context: true }
+  ];
+  var CONTEXT = [
+    { s: ['C', 'O', 4], t: 'Els oceans absorbeixen una part d\'aquest gas que emetem en cremar combustibles. En dissoldre\'s, acidifica l\'aigua del mar.' },
+    { s: ['Ca', 'O'], t: 'La calç viva s\'obté escalfant pedra calcària, que és del mateix material que les closques i els corals.' },
+    { s: ['Ca', 'OH'], t: 'Si la calç viva es barreja amb aigua s\'obté la calç apagada, una base que pot neutralitzar àcids.' },
+    { s: ['H', 'Cl'], t: 'Per saber si una roca és calcària, els geòlegs hi tiren unes gotes d\'aquest àcid: si fa bombolles, n\'és.' },
+    { s: ['Na', 'Cl'], t: 'És la sal més abundant de l\'aigua del mar.' },
+    { s: ['Mg', 'Cl'], t: 'És la segona sal més abundant de l\'aigua del mar i li dona un gust amarg.' },
+    { s: ['S', 'O', 4], t: 'Aquest gas es forma en cremar carbó i petroli que contenen sofre, i és un dels responsables de la pluja àcida.' },
+    { s: ['Mg', 'OH'], t: 'És la «llet de magnèsia», un antiàcid que neutralitza l\'excés d\'àcid de l\'estómac.' }
+  ];
+
+  // ---------- Utilitats ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function sub(t) { return String(t).replace(/\d/g, function (d) { return '₀₁₂₃₄₅₆₇₈₉'.charAt(+d); }); }
+  function fsub(f) { return esc(f).replace(/\d+/g, sub); }
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  function aleatori(l) { return l[Math.floor(Math.random() * l.length)]; }
+  function barrejar(l) { var a = l.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function nom(s) { return s === 'OH' ? 'grup hidròxid' : T.perSimbol[s].nom; }
+  function vocal(n) { return /^[aeiouàèéíòóúh]/i.test(n); }
+  function de(n) { return (vocal(n) ? 'd\'' : 'de ') + n; }
+  function art(n) { return (vocal(n) ? 'l\'' : 'el ') + n; }
+  function esMetall(s) { var e = T.perSimbol[s]; return !!(e && METALLS[e.familia]); }
+  function pos(s) { return (OX[s] || []).filter(function (x) { return x > 0; }); }
+  function neg(s) { var l = (OX[s] || []).filter(function (x) { return x < 0; }); return l.length ? l[0] : null; }
+  function signe(x) { return (x > 0 ? '+' : '−') + Math.abs(x); }
+  function io(s, ox) { var q = Math.abs(ox); return s + C.superindex((q > 1 ? q : '') + (ox > 0 ? '+' : '-')); }
+  function textOx(s) { return (OX[s] || []).map(signe).join(', '); }
+  function dec(x) { return String(Math.round(x * 10) / 10).replace('.', ','); }
+
+  // ---------- Qui va primer i amb quin nombre d'oxidació ----------
+  function rols(a, b) {
+    if (a === b) return { err: 'Tria dos elements diferents.' };
+    if (a === 'OH' || b === 'OH') {
+      var m = a === 'OH' ? b : a;
+      if (!esMetall(m)) return { err: 'Els hidròxids es formen amb un metall i el grup OH. ' + cap(art(nom(m))) + ' no és un metall.' };
+      return { p: m, n: 'OH', nota: 'El metall s\'escriu primer i el grup hidròxid (OH) després.' };
+    }
+    var ma = esMetall(a), mb = esMetall(b);
+    if (ma && mb) return { err: 'Dos metalls no formen cap d\'aquests compostos: es barregen i formen un aliatge.' };
+    if (ma || mb) return { p: ma ? a : b, n: ma ? b : a, nota: 'El metall s\'escriu primer (és més a l\'esquerra de la taula) i actua amb nombre d\'oxidació positiu. El no metall va després, amb el negatiu.' };
+    if ((a === 'O' && b === 'F') || (a === 'F' && b === 'O')) return { p: 'O', n: 'F', especial: 'OF', nota: 'El fluor és l\'últim de la llista: va al final i actua amb −1. Per això, aquí l\'oxigen actua amb +2.' };
+    if ((a === 'O' && HALO[b]) || (b === 'O' && HALO[a])) {
+      var h = a === 'O' ? b : a;
+      return { p: h, n: 'O', primer: 'n', nota: 'Halur d\'oxigen: l\'halogen actua amb nombre d\'oxidació positiu i l\'oxigen amb −2, però segons la llista l\'oxigen s\'escriu primer i l\'halogen s\'anomena amb -ur.' };
+    }
+    var ia = ORDRE.indexOf(a), ib = ORDRE.indexOf(b);
+    return { p: ia < ib ? a : b, n: ia < ib ? b : a, nota: 'Entre dos no metalls s\'escriu primer el que surt abans en aquesta llista: B, Si, C, As, P, N, H, Te, Se, S, O, I, Br, Cl, F. El primer actua amb nombre d\'oxidació positiu.' };
+  }
+
+  function crearSpec(a, b, ox) {
+    var r = rols(a, b);
+    if (r.err) return r;
+    var opc;
+    if (r.especial === 'OF') opc = [2];
+    else if (r.n === 'H' && !esMetall(r.p)) opc = [HIDRUR_OX[r.p]];
+    else opc = pos(r.p);
+    if (!opc.length || opc[0] === undefined) return { err: cap(art(nom(r.p))) + ' no té nombres d\'oxidació positius a la fitxa.' };
+    if (r.n !== 'OH' && neg(r.n) === null) return { err: cap(art(nom(r.n))) + ' no té nombre d\'oxidació negatiu a la fitxa.' };
+    var tria = (ox !== undefined && ox !== null && opc.indexOf(ox) !== -1) ? ox : (opc.length === 1 ? opc[0] : null);
+    return { p: r.p, n: r.n, primer: r.primer || 'p', especial: r.especial || null, nota: r.nota, opc: opc, pOx: tria };
+  }
+  function spec(a, b, ox) {
+    var s = crearSpec(a, b, ox);
+    if (s.err) throw new Error(s.err);
+    if (s.pOx === null) s.pOx = aleatori(s.opc);
+    return s;
+  }
+
+  // ---------- Compost: fórmula i noms ----------
+  function multi(c) { return !c.especial && pos(c.p).length > 1; }
+  function ps(c, cp, cn) { return c.primer === 'n' ? { f: c.n, s: c.p, cf: cn, cs: cp } : { f: c.p, s: c.n, cf: cp, cs: cn }; }
+  function formulaText(c, cp, cn) {
+    var parts = [[c.p, cp], [c.n, cn]];
+    if (c.primer === 'n') parts.reverse();
+    return parts.map(function (x) {
+      if (x[0] === 'OH') return x[1] > 1 ? '(OH)' + x[1] : 'OH';
+      return x[0] + (x[1] > 1 ? x[1] : '');
+    }).join('');
+  }
+  function nomPrefixos(c, cp, cn, mono) {
+    var o = ps(c, cp, cn), an = ANIO[o.s];
+    var pre = o.cs > 1 ? PREF[o.cs] : (mono ? 'mono' : '');
+    var p1 = (pre === 'mono' && an.charAt(0) === 'ò') ? 'monòxid' : pre + an;
+    var p2 = o.cf > 1 ? 'de ' + PREF[o.cf] + nom(o.f) : de(nom(o.f));
+    return cap(p1 + ' ' + p2);
+  }
+  function base(c) { return cap(ANIO[c.n] + ' ' + de(nom(c.p))); }
+  function tipusDe(c) {
+    if (c.n === 'OH') return 'hidroxid';
+    if (c.especial === 'OF' || (c.n === 'O' && HALO[c.p])) return 'halurO';
+    if (c.n === 'O') return 'oxid';
+    if (c.n === 'H') return esMetall(c.p) ? 'hidrurM' : 'hidrurNM';
+    if (c.p === 'H') return 'hidracid';
+    return c.ionic ? 'sal' : 'nometalls';
+  }
+  function compost(s) {
+    var nOx = s.n === 'OH' ? -1 : neg(s.n);
+    var c = { p: s.p, n: s.n, pOx: s.pOx, nOx: nOx, primer: s.primer || 'p', especial: s.especial || null, spec: s };
+    c.cpRaw = s.n === 'OH' ? 1 : -nOx;
+    c.cnRaw = s.pOx;
+    c.g = s.n === 'OH' ? 1 : gcd(c.cpRaw, c.cnRaw);
+    c.cp = c.cpRaw / c.g; c.cn = c.cnRaw / c.g;
+    c.ionic = esMetall(c.p);
+    c.formula = formulaText(c, c.cp, c.cn);
+    c.formulaRaw = formulaText(c, c.cpRaw, c.cnRaw);
+    c.tipus = tipusDe(c);
+    var m = multi(c);
+    c.noms = {
+      prefixos: nomPrefixos(c, c.cp, c.cn, c.cp === 1 && c.cn === 1 && m),
+      oxidacio: (c.primer === 'n' || c.especial) ? null : base(c) + (m ? '(' + ROMA[c.pOx] + ')' : ''),
+      carrega: c.ionic ? base(c) + (m ? '(' + c.pOx + '+)' : '') : null,
+      tradicional: TRAD[c.formula] || (c.tipus === 'hidracid' ? 'Àcid ' + HIDRIC[c.n] + 'hídric (en dissolució aquosa)' : null)
+    };
+    return c;
+  }
+  function copia(s, ox) { return { p: s.p, n: s.n, primer: s.primer, especial: s.especial, pOx: ox }; }
+  function composicio(c) {
+    var l = [];
+    function posar(s, k) { for (var i = 0; i < l.length; i++) if (l[i][0] === s) { l[i][1] += k; return; } l.push([s, k]); }
+    if (c.n === 'OH') { posar(c.p, c.cp); posar('O', c.cn); posar('H', c.cn); }
+    else { var o = ps(c, c.cp, c.cn); posar(o.f, o.cf); posar(o.s, o.cs); }
+    return l;
+  }
+  function massaMolar(c, rodona) {
+    return composicio(c).reduce(function (t, x) {
+      var v = parseFloat(T.perSimbol[x[0]].massa);
+      return t + (rodona ? (ARROD[x[0]] || Math.round(v)) : v) * x[1];
+    }, 0);
+  }
+  function textMassa(c) {
+    var parts = composicio(c).map(function (x) {
+      var m = ARROD[x[0]] || Math.round(parseFloat(T.perSimbol[x[0]].massa));
+      return (x[1] > 1 ? x[1] + ' · ' : '') + dec(m) + ' (' + x[0] + ')';
+    });
+    return fsub(c.formula) + ': ' + parts.join(' + ') + ' = ' + dec(massaMolar(c, true)) + ' g/mol';
+  }
+  function terme(k, ox) { return (k > 1 ? k + '·' : '') + '(' + signe(ox) + ')'; }
+  function sumaText(c) { return terme(c.cp, c.pOx) + ' + ' + terme(c.cn, c.nOx) + ' = 0 ✓'; }
+
+  // ---------- Generadors d'exercicis ----------
+  var M_OX = ['Li', 'Na', 'K', 'Mg', 'Ca', 'Ba', 'Al', 'Fe', 'Co', 'Ni', 'Cu', 'Zn', 'Ag', 'Sn', 'Pb', 'Hg', 'Au', 'Pt'];
+  var M_H = ['Li', 'Na', 'K', 'Mg', 'Ca', 'Ba', 'Al', 'Fe', 'Co', 'Ni', 'Cu', 'Zn', 'Sn', 'Pb'];
+  var NM_OX = ['C', 'Si', 'N', 'P', 'S', 'Se', 'Te', 'B', 'As'];
+  var NOMETALLS = [['Br', 'F', 1], ['N', 'Br', 3], ['C', 'Cl', 4], ['Si', 'C', 4], ['P', 'Cl', 3], ['P', 'Cl', 5], ['C', 'S', 4], ['N', 'Cl', 3],
+    ['S', 'F', 6], ['B', 'F', 3], ['Si', 'Cl', 4], ['I', 'F', 5], ['Cl', 'F', 3], ['B', 'Cl', 3], ['P', 'Br', 3], ['C', 'Br', 4], ['As', 'Cl', 3]];
+  var GEN = {
+    oxid: function () { return spec(Math.random() < 0.6 ? aleatori(M_OX) : aleatori(NM_OX), 'O'); },
+    halurO: function () { return Math.random() < 0.2 ? spec('O', 'F') : spec(aleatori(['Cl', 'Br', 'I']), 'O'); },
+    hidrurM: function () { return spec(aleatori(M_H), 'H'); },
+    hidrurNM: function () { return spec(aleatori(['B', 'C', 'Si', 'N', 'P', 'As', 'Sb']), 'H'); },
+    hidracid: function () { return spec('H', aleatori(['F', 'Cl', 'Br', 'I', 'S', 'Se', 'Te'])); },
+    sal: function () { return spec(aleatori(M_OX), aleatori(['F', 'Cl', 'Br', 'I', 'S', 'Se', 'N', 'P'])); },
+    nometalls: function () { var x = aleatori(NOMETALLS); return spec(x[0], x[1], x[2]); },
+    hidroxid: function () { return spec(aleatori(M_OX.slice(0, 16)), 'OH'); }
+  };
+
+  function disponibles(c, ambTrad) {
+    var l = ['prefixos'];
+    if (c.noms.oxidacio) l.push('oxidacio');
+    if (c.noms.carrega) l.push('carrega');
+    if (ambTrad && c.noms.tradicional) l.push('tradicional');
+    return l;
+  }
+  function opcionsOxEx(c) {
+    var bo = c.pOx, vist = {}, l = [bo];
+    vist[bo] = 1;
+    pos(c.p).concat([c.cp, c.cn, -bo, bo + 1, bo + 2, 1, 2, 3, 4]).forEach(function (x) {
+      if (l.length < 4 && x !== 0 && !vist[x]) { vist[x] = 1; l.push(x); }
+    });
+    return barrejar(l.map(function (x) { return { t: signe(x), ok: x === bo }; }));
+  }
+  function distractorsNom(c, k) {
+    var correctes = {}, l = [], m = multi(c), b = (c.primer === 'p' && !c.especial) ? base(c) : null;
+    ['prefixos', 'oxidacio', 'carrega', 'tradicional'].forEach(function (x) { if (c.noms[x]) correctes[c.noms[x]] = 1; });
+    function afegir(t) { if (t && !correctes[t] && l.indexOf(t) === -1) l.push(t); }
+    if (k === 'prefixos') {
+      afegir(nomPrefixos(c, c.cn, c.cp, false));
+      if (c.g > 1) afegir(nomPrefixos(c, c.cpRaw, c.cnRaw, false));
+      if (c.cp === 1 && c.cn === 1) afegir(nomPrefixos(c, 1, 1, !m));
+      pos(c.p).forEach(function (x) { if (x !== c.pOx && c.n !== 'H') afegir(compost(copia(c.spec, x)).noms.prefixos); });
+      if (m) afegir(c.noms.prefixos + '(' + ROMA[c.pOx] + ')');
+      afegir(nomPrefixos(c, c.cp + 1, c.cn, false));
+      afegir(nomPrefixos(c, c.cp, c.cn + 1, false));
+    } else if (k === 'oxidacio') {
+      pos(c.p).forEach(function (x) { if (x !== c.pOx) afegir(b + '(' + ROMA[x] + ')'); });
+      [c.cp, c.cn].forEach(function (x) { if (x !== c.pOx) afegir(b + '(' + ROMA[x] + ')'); });
+      afegir(m ? b : b + '(' + ROMA[c.pOx] + ')');
+      afegir(b + '(' + c.pOx + '+)');
+      afegir(b + '(' + ROMA[c.pOx + 1] + ')');
+    } else {
+      afegir(b + '(+' + c.pOx + ')');
+      afegir(b + '(' + c.pOx + '-)');
+      afegir(b + '(' + ROMA[c.pOx] + ')');
+      pos(c.p).forEach(function (x) { if (x !== c.pOx) afegir(b + '(' + x + '+)'); });
+      afegir(m ? b : b + '(' + c.pOx + '+)');
+    }
+    return barrejar(l).slice(0, 3);
+  }
+  function crearEx(s, kind, ctx) {
+    var c = compost(s), ex = { c: c, kind: kind, ctx: ctx || '' };
+    if (kind === 'ox') ex.opcions = opcionsOxEx(c);
+    else if (kind === 'nom') {
+      ex.k = aleatori(disponibles(c, false));
+      ex.opcions = barrejar([{ t: c.noms[ex.k], ok: true }].concat(distractorsNom(c, ex.k).map(function (t) { return { t: t, ok: false }; })));
+    } else {
+      ex.k = aleatori(disponibles(c, kind === 'formula'));
+      ex.nomMostrat = c.noms[ex.k];
+    }
+    return ex;
+  }
+
+  // ---------- Correcció de fórmules escrites ----------
+  function llegir(f) {
+    f = String(f).replace(/\(aq\)/gi, '').replace(/[₀-₉]/g, function (ch) { return String(ch.charCodeAt(0) - 8320); }).replace(/\s+/g, '');
+    var pila = [[]], i = 0;
+    function num() { var m = /^\d+/.exec(f.slice(i)); if (!m) return 1; i += m[0].length; return parseInt(m[0], 10); }
+    function posar(l, s, k) { for (var j = 0; j < l.length; j++) if (l[j][0] === s) { l[j][1] += k; return; } l.push([s, k]); }
+    while (i < f.length) {
+      var ch = f.charAt(i);
+      if (ch === '(') { pila.push([]); i++; }
+      else if (ch === ')') { i++; if (pila.length < 2) return null; var g = pila.pop(), k = num(); g.forEach(function (x) { posar(pila[pila.length - 1], x[0], x[1] * k); }); }
+      else if (/[A-Z]/.test(ch)) { var s = ch; i++; if (/[a-z]/.test(f.charAt(i))) { s += f.charAt(i); i++; } if (!T.perSimbol[s]) return null; posar(pila[pila.length - 1], s, num()); }
+      else return null;
+    }
+    return pila.length === 1 ? { net: f, l: pila[0] } : null;
+  }
+  function iguals(a, b, ambOrdre) {
+    if (a.length !== b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      var y = null;
+      if (ambOrdre) y = b[i];
+      else for (var j = 0; j < b.length; j++) if (b[j][0] === a[i][0]) y = b[j];
+      if (!y || y[0] !== a[i][0] || y[1] !== a[i][1]) return false;
+    }
+    return true;
+  }
+  function avaluarFormula(text, c) {
+    var r = llegir(text);
+    if (!r || !r.l.length) return { ok: false, motiu: 'No reconec la fórmula. Revisa majúscules i minúscules: Co és cobalt, però CO és carboni i oxigen.' };
+    var bona = llegir(c.formula).l;
+    var calParentesi = c.n === 'OH' && c.cn > 1 && r.net.indexOf('(') === -1;
+    if (iguals(r.l, bona, true)) {
+      if (calParentesi) return { ok: false, motiu: 'Quan hi ha més d\'un grup OH, cal posar-lo entre parèntesis.' };
+      return { ok: true };
+    }
+    if (iguals(r.l, bona, false)) {
+      if (calParentesi) return { ok: false, motiu: 'Quan hi ha més d\'un grup OH, cal posar-lo entre parèntesis.' };
+      return { ok: false, motiu: 'Els elements i els subíndexs són correctes, però l\'ordre no. ' + (c.primer === 'n' ? 'Als halurs d\'oxigen, l\'oxigen s\'escriu primer.' : (c.ionic ? 'El metall s\'escriu primer.' : 'Segueix la llista: B, Si, C, As, P, N, H, Te, Se, S, O, I, Br, Cl, F.')) };
+    }
+    if (c.g > 1 && iguals(r.l, llegir(c.formulaRaw).l, false)) return { ok: false, motiu: 'L\'intercanvi està bé, però cal simplificar els subíndexs (dividir-los entre ' + c.g + ').' };
+    if (c.n !== 'OH' && iguals(r.l, [[c.p, c.cn], [c.n, c.cp]], false)) return { ok: false, motiu: 'Has posat els subíndexs al revés. El nombre d\'oxidació de cada element passa a ser el subíndex de l\'altre.' };
+    return { ok: false, motiu: 'Revisa els nombres d\'oxidació dels dos elements i l\'intercanvi.' };
+  }
+
+  // ---------- Estat ----------
+  var F = { mode: 'constructor', a: null, b: null, pOx: null, dia: 0, ronda: [], i: 0, encerts: 0, ratxa: 0, errors: {}, acabada: false,
+    triada: null, resposta: '', resolt: false, ok: false, motiu: '' };
+
+  function netejarEx() { F.triada = null; F.resposta = ''; F.resolt = false; F.ok = false; F.motiu = ''; }
+  function novaRonda() {
+    var dia = DIES[F.dia - 1], l = [], claus = {}, intents = 0;
+    function posar(s, kind, ctx) {
+      var ex = crearEx(s, kind, ctx), clau = ex.c.formula + kind;
+      if (claus[clau]) return;
+      claus[clau] = 1; l.push(ex);
+    }
+    if (dia.context) barrejar(CONTEXT).slice(0, 5).forEach(function (x) { try { posar(spec(x.s[0], x.s[1], x.s[2]), aleatori(dia.ex), x.t); } catch (e) { /* res */ } });
+    while (l.length < 10 && intents++ < 300) {
+      try { posar(GEN[aleatori(dia.tipus)](), aleatori(dia.ex)); } catch (e) { /* res */ }
+    }
+    F.ronda = barrejar(l); F.i = 0; F.encerts = 0; F.ratxa = 0; F.errors = {}; F.acabada = false;
+    netejarEx();
+  }
+  function comprovar() {
+    var ex = F.ronda[F.i];
+    if (!ex || F.resolt) return;
+    var ok = false, motiu = '';
+    if (ex.kind === 'ox' || ex.kind === 'nom') {
+      if (F.triada === null) return;
+      ok = ex.opcions[F.triada].ok;
+    } else if (ex.kind === 'formula') {
+      if (!F.resposta.replace(/\s/g, '')) return;
+      var r = avaluarFormula(F.resposta, ex.c); ok = r.ok; motiu = r.motiu || '';
+    } else {
+      var v = parseFloat(F.resposta.replace(/\s/g, '').replace(',', '.'));
+      if (isNaN(v)) return;
+      var Mr = massaMolar(ex.c, true), Mp = massaMolar(ex.c, false), tol = Math.max(0.3, Mr * 0.005);
+      ok = Math.abs(v - Mr) <= tol || Math.abs(v - Mp) <= tol;
+      if (!ok) {
+        var z = composicio(ex.c).reduce(function (t, x) { return t + T.perSimbol[x[0]].z * x[1]; }, 0);
+        motiu = Math.abs(v - z) < 0.5 ? 'Has sumat els nombres atòmics (Z), no les masses atòmiques.' : 'Comprova la fórmula, les masses atòmiques i les multiplicacions.';
+      }
+    }
+    F.resolt = true; F.ok = ok; F.motiu = motiu;
+    if (ok) { F.encerts++; F.ratxa++; }
+    else { F.ratxa = 0; F.errors[ex.c.tipus] = (F.errors[ex.c.tipus] || 0) + 1; }
+    pintar();
+  }
+
+  // ---------- Pintar ----------
+  function taulaNoms(c) {
+    var files = [['prefixos', 'Prefixos multiplicadors'], ['oxidacio', 'Nombres d\'oxidació'], ['carrega', 'Nombres de càrrega'], ['tradicional', 'Tradicional']];
+    var h = '<div class="mol-taula-marc"><table class="mol-taula form-noms"><tbody>';
+    files.forEach(function (f) {
+      var v = c.noms[f[0]];
+      var buit = f[0] === 'carrega' ? 'No té caràcter iònic' : (f[0] === 'oxidacio' ? 'No s\'utilitza en aquest cas' : '—');
+      h += '<tr><th scope="row">' + f[1] + '</th><td>' + (v ? '<strong>' + esc(v) + '</strong>' : '<span class="nota">' + buit + '</span>') + '</td></tr>';
+    });
+    return h + '</tbody></table></div>';
+  }
+
+  function htmlTaulaOx() {
+    var h = '<div class="taula-marc"><div class="form-taula">';
+    Object.keys(OX).forEach(function (s) {
+      var e = T.perSimbol[s], p = e.posicio;
+      h += '<button type="button" class="f-el" style="grid-row:' + p.fila + ';grid-column:' + p.col + ';background:var(--f-' + e.familia + ')" data-form-el="' + s + '" aria-pressed="' + (F.a === s || F.b === s) + '" aria-label="' + esc(e.nom) + ', nombres d\'oxidació ' + textOx(s) + '"><span class="fs">' + s + '</span><span class="fo">' + OX[s].map(signe).join(' ') + '</span></button>';
+    });
+    h += '<button type="button" class="f-el f-oh" style="grid-row:1;grid-column:4 / 8" data-form-el="OH" aria-pressed="' + (F.a === 'OH' || F.b === 'OH') + '"><span class="fs">OH</span><span class="fo">−1 · grup hidròxid</span></button>';
+    return h + '</div></div>';
+  }
+  function slot(s, buit) {
+    if (!s) return '<span class="form-slot">' + buit + '</span>';
+    return '<span class="form-slot ple">' + s + (s === 'OH' ? '' : ' · ' + esc(nom(s))) + '</span>';
+  }
+
+  function htmlConstructor() {
+    var h = '<section class="mol-pas"><h3><span class="num-pas">1</span> Tria dos elements (o un metall i el grup OH)</h3>' +
+      '<p class="nota">Nombres d\'oxidació de la fitxa de classe. L\'arsènic i l\'antimoni s\'hi han afegit perquè surten a la taula d\'hidrurs.</p>' +
+      htmlTaulaOx() +
+      '<div class="form-slots">' + slot(F.a, 'Element 1') + '<span>+</span>' + slot(F.b, 'Element 2') +
+      (F.a || F.b ? '<button type="button" class="boto" id="form-esborrar">Esborrar</button>' : '') + '</div></section>';
+    if (!F.a || !F.b) return h + '<p class="nota">Toca dues caselles de la taula.</p>';
+    var sp = crearSpec(F.a, F.b, F.pOx);
+    if (sp.err) return h + '<p class="avis">' + esc(sp.err) + '</p>';
+    F.pOx = sp.pOx;
+    h += '<section class="mol-pas"><h3><span class="num-pas">2</span> Construeix la fórmula pas a pas</h3><ol class="form-passos">' +
+      '<li><strong>Qui va primer?</strong> ' + esc(sp.nota) + '</li><li><strong>Nombres d\'oxidació.</strong> ';
+    if (sp.n === 'H' && !esMetall(sp.p)) h += 'Amb l\'hidrogen, ' + art(nom(sp.p)) + ' actua amb ' + signe(sp.pOx) + ' i l\'hidrogen amb −1 (conveni de la fitxa). ';
+    else if (sp.opc.length > 1) {
+      h += cap(art(nom(sp.p))) + ' en pot tenir diversos. Tria amb quin actua:<div class="mol-commut">';
+      sp.opc.forEach(function (x) { h += '<button type="button" class="boto" data-form-ox="' + x + '" aria-pressed="' + (F.pOx === x) + '">' + signe(x) + '</button>'; });
+      h += '</div>';
+    } else h += cap(art(nom(sp.p))) + ' actua amb ' + signe(sp.pOx) + '. ';
+    h += (sp.n === 'OH' ? 'El grup hidròxid actua amb −1.' : cap(art(nom(sp.n))) + ' actua amb ' + signe(sp.especial === 'OF' ? -1 : neg(sp.n)) + '.');
+    if (F.pOx === null) return h + '</li></ol><p class="nota">Tria un nombre d\'oxidació per continuar.</p></section>';
+    var c = compost(sp);
+    var pPrimer = { p: c.p, n: c.n, primer: 'p' };
+    var raw = formulaText(pPrimer, c.cpRaw, c.cnRaw), simp = formulaText(pPrimer, c.cp, c.cn);
+    h += '<p class="form-ions">' + io(c.p, c.pOx) + ' + ' + io(c.n, c.nOx) + '</p></li>';
+    if (c.n === 'OH') {
+      h += '<li><strong>Quants grups OH?</strong> El metall actua amb ' + signe(c.pOx) + ' i cada grup OH amb −1: en calen ' + c.pOx + ' perquè la suma sigui zero.' +
+        '<p class="form-gran">' + fsub(c.formula) + '</p>' + (c.cn > 1 ? 'Com que n\'hi ha més d\'un, el grup OH va entre parèntesis.' : 'Amb un sol grup OH no calen parèntesis.') + '</li>';
+    } else {
+      h += '<li><strong>Intercanvi.</strong> El ' + Math.abs(c.nOx) + ' ' + de(c.n) + ' passa a ser el subíndex ' + de(c.p) + ', i el ' + c.pOx + ' ' + de(c.p) + ' passa a ser el subíndex ' + de(c.n) + '. Sense signe, i l\'1 no s\'escriu.' +
+        '<p class="form-gran">' + fsub(raw) + '</p></li>' +
+        '<li><strong>Simplifica.</strong> ' + (c.g > 1 ? fsub(raw) + ' → ' + fsub(simp) + ' (es divideixen els subíndexs entre ' + c.g + ').' : 'Els subíndexs no es poden simplificar.') + '</li>';
+      if (c.primer === 'n') h += '<li><strong>Ordre d\'escriptura.</strong> Als halurs d\'oxigen l\'oxigen s\'escriu primer: ' + fsub(simp) + ' → ' + fsub(c.formula) + '.</li>';
+    }
+    h += '<li><strong>Comprova.</strong> La suma dels nombres d\'oxidació ha de ser zero: ' + sumaText(c) + '</li></ol></section>';
+    h += '<section class="mol-pas"><h3><span class="num-pas">3</span> Resultat i noms</h3>' +
+      '<p class="mol-formula-gran">' + fsub(c.formula) + ' <span>' + esc(TIPUS_NOM[c.tipus]) + '</span></p>' + taulaNoms(c);
+    if (c.tipus === 'hidracid') h += '<p class="nota">En dissolució aquosa s\'escriu ' + fsub(c.formula) + '(aq) i és un àcid: per això té nom tradicional.</p>';
+    if (!c.ionic && c.tipus !== 'hidroxid') h += '<p class="nota">La nomenclatura de nombres de càrrega només serveix per als compostos iònics (amb un metall).</p>';
+    h += '<div class="accions"><button type="button" class="boto primari" data-form-massa="' + esc(c.formula + '|' + (c.noms.tradicional && c.tipus !== 'hidracid' ? c.noms.tradicional : c.noms.prefixos)) + '">Calcula\'n la massa molar</button>' +
+      '<button type="button" class="boto" data-form-dia="' + TIPUS_DIA[c.tipus] + '">Practica aquest tipus</button></div></section>';
+    h += htmlDibuix(c);
+    return h;
+  }
+
+  // ---------- Dibuix del compost: com és per dins? ----------
+  // Tres models: molècula (fórmula estructural plana amb parells solitaris de l'àtom central),
+  // cristall iònic (unitat fórmula amb càrregues) i xarxa covalent (SiO2, SiC...).
+  var CPK = { H: ['#ffffff', '#1a1a1a'], O: ['#e0393e', '#ffffff'], C: ['#4a4a4a', '#ffffff'], N: ['#3b5bdb', '#ffffff'],
+    F: ['#9be15d', '#1a1a1a'], Cl: ['#2f9e44', '#ffffff'], Br: ['#a5402d', '#ffffff'], I: ['#7048e8', '#ffffff'],
+    S: ['#f6d32d', '#1a1a1a'], Se: ['#e8a33d', '#1a1a1a'], Te: ['#b07d3a', '#ffffff'], P: ['#f08c00', '#1a1a1a'],
+    As: ['#9c6ad6', '#ffffff'], Sb: ['#7d7394', '#ffffff'], Si: ['#d4b483', '#1a1a1a'], B: ['#f4a6a6', '#1a1a1a'] };
+  var XARXA_DIBUIX = { SiO2: 1, SiC: 1 };
+  var XARXA_NOTA = { BN: 'nitrur de bor', BP: 'fosfur de bor', B2O3: 'òxid de bor (un vidre)', Si3N4: 'nitrur de silici', B2S3: 'sulfur de bor', B4C3: 'carbur de bor', Si3P4: 'fosfur de silici' };
+
+  function colorDe(s) { return CPK[s] || ['#9aa7b6', '#111111']; }
+  function rnd(x) { return Math.round(x * 10) / 10; }
+  function valElec(s) { if (s === 'H') return 1; var g = T.perSimbol[s].posicio.grup; return g <= 2 ? g : g - 10; }
+  function svgObre(w, h, titol) {
+    return '<svg class="form-dibuix" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(titol) + '" style="max-width:' + (w + 60) + 'px">';
+  }
+  function atom(x, y, s, r, et) {
+    var c = colorDe(s);
+    return '<circle cx="' + rnd(x) + '" cy="' + rnd(y) + '" r="' + r + '" fill="' + c[0] + '" stroke="#1a1a1a" stroke-width="1.2"/>' +
+      '<text x="' + rnd(x) + '" y="' + rnd(y) + '" text-anchor="middle" dominant-baseline="central" fill="' + c[1] + '" font-weight="700" font-size="' + (et && et.length > 3 ? 12 : (r < 16 ? 12 : 15)) + '">' + esc(et || s) + '</text>';
+  }
+  function enllac(x1, y1, x2, y2, ordre, r1, r2, datiu, discontinu) {
+    var dx = x2 - x1, dy = y2 - y1, d = Math.sqrt(dx * dx + dy * dy), ux = dx / d, uy = dy / d, px = -uy, py = ux;
+    var ax = x1 + ux * r1, ay = y1 + uy * r1, bx = x2 - ux * r2, by = y2 - uy * r2;
+    var offs = ordre === 3 ? [-6, 0, 6] : (ordre === 2 ? [-4, 4] : [0]);
+    var h = '';
+    offs.forEach(function (o) {
+      h += '<line x1="' + rnd(ax + px * o) + '" y1="' + rnd(ay + py * o) + '" x2="' + rnd(bx + px * o) + '" y2="' + rnd(by + py * o) + '" class="fd-linia"' + (discontinu ? ' stroke-dasharray="4 4"' : '') + '/>';
+    });
+    if (datiu) {
+      var tx = bx, ty = by;
+      h += '<polygon class="fd-fletxa" points="' + rnd(tx) + ',' + rnd(ty) + ' ' + rnd(tx - ux * 10 + px * 5) + ',' + rnd(ty - uy * 10 + py * 5) + ' ' + rnd(tx - ux * 10 - px * 5) + ',' + rnd(ty - uy * 10 - py * 5) + '"/>';
+    }
+    return h;
+  }
+  function parell(x, y, ang, r) {
+    var a = ang * Math.PI / 180, cx = x + Math.cos(a) * (r + 9), cy = y + Math.sin(a) * (r + 9), px = -Math.sin(a) * 4.5, py = Math.cos(a) * 4.5;
+    return '<circle class="fd-punt" cx="' + rnd(cx + px) + '" cy="' + rnd(cy + py) + '" r="2.4"/><circle class="fd-punt" cx="' + rnd(cx - px) + '" cy="' + rnd(cy - py) + '" r="2.4"/>';
+  }
+
+  var SLOTS = { 2: [0, 180], 3: [150, 30, -90], 4: [150, 30, 90, -90], 5: [-90, 90, 180, 35, -35], 6: [-90, 0, 180, 40, 140, 90] };
+
+  function svgMolecula(cent, lig, k, ordre, especialCO) {
+    var ve = valElec(cent), lp = (ve - k * ordre) / 2;
+    if (especialCO) { ordre = 3; lp = 1; }
+    if (lp < 0 || lp !== Math.floor(lp)) lp = 0;
+    var st = k + lp, slots;
+    if (k === 1) slots = [0, 180, -90, 90];
+    else if (st === 4 && k === 2) slots = [150, 30, -125, -55];
+    else if (SLOTS[st]) slots = SLOTS[st];
+    else { slots = []; for (var i = 0; i < st; i++) slots.push(-90 + i * 360 / st); }
+    var X = 180, Y = 125, L = ordre >= 2 ? 82 : 76, R = 24, r = lig === 'H' ? 15 : 20;
+    var h = svgObre(360, 250, 'Molècula: ' + k + ' ' + lig + ' units a ' + cent);
+    var at = '';
+    for (var j = 0; j < k; j++) {
+      var a = slots[j] * Math.PI / 180, x = X + Math.cos(a) * L, y = Y + Math.sin(a) * L;
+      h += enllac(X, Y, x, y, ordre, R, r);
+      at += atom(x, y, lig, r);
+    }
+    for (var q = 0; q < lp; q++) h += parell(X, Y, slots[k + q], R);
+    return h + at + atom(X, Y, cent, R) + '</svg>';
+  }
+
+  function svgPont(x, ox, t) {
+    // X–O–X amb t oxígens terminals a cada àtom X
+    var h = svgObre(360, 250, 'Molècula: dos ' + x + ' units per un pont d\'oxigen'), at = '';
+    var A = [105, 140], B = [255, 140], P = [180, 100], R = 22, r = 19, L = 74;
+    var angA = [180, 105, -125], angB = [0, 75, -55];
+    h += enllac(A[0], A[1], P[0], P[1], 1, R, r) + enllac(B[0], B[1], P[0], P[1], 1, R, r);
+    [[A, angA], [B, angB]].forEach(function (par) {
+      for (var j = 0; j < t; j++) {
+        var a = par[1][j] * Math.PI / 180, xx = par[0][0] + Math.cos(a) * L, yy = par[0][1] + Math.sin(a) * L;
+        var datiu = x === 'N' && ox === 5 && j === 1;
+        h += enllac(par[0][0], par[0][1], xx, yy, datiu ? 1 : 2, R, r, datiu);
+        at += atom(xx, yy, 'O', r);
+      }
+    });
+    return h + at + atom(P[0], P[1], 'O', r) + atom(A[0], A[1], x, R) + atom(B[0], B[1], x, R) + '</svg>';
+  }
+
+  function svgIonic(c) {
+    var anio = c.n, nC = c.cp, nA = c.cn;
+    var etC = io(c.p, c.pOx), etA = anio === 'OH' ? 'OH⁻' : io(anio, c.nOx);
+    var max = Math.max(nC, nA), w = Math.max(320, max * 74 + 60), h = svgObre(w, 190, 'Unitat fórmula: ' + nC + ' ' + etC + ' i ' + nA + ' ' + etA);
+    function fila(n, y, s, r, et) {
+      var t = '', x0 = w / 2 - (n - 1) * 37;
+      for (var i = 0; i < n; i++) t += atom(x0 + i * 74, y, s, r, et);
+      return t;
+    }
+    h += '<rect class="fd-unitat" x="14" y="10" width="' + (w - 28) + '" height="170" rx="12"/>';
+    h += fila(nC, 58, c.p, 24, etC) + fila(nA, 132, anio === 'OH' ? 'O' : anio, 30, etA);
+    return h + '</svg>';
+  }
+
+  function svgXarxa(a, b) {
+    var h = svgObre(360, 250, 'Xarxa covalent de ' + a + ' i ' + b), linies = '', atoms = '';
+    if (b === 'O') {
+      var vist = {}, si = [];
+      for (var j = 0; j < 2; j++) for (var i = 0; i < 3; i++) si.push([70 + i * 110, 75 + j * 100]);
+      si.forEach(function (p) {
+        [[55, 0], [-55, 0], [0, 50], [0, -50]].forEach(function (d) {
+          var ox = p[0] + d[0], oy = p[1] + d[1], k = ox + ',' + oy;
+          linies += enllac(p[0], p[1], ox, oy, 1, 19, 13);
+          if (vist[k]) return;
+          vist[k] = 1;
+          var vora = ox < 30 || ox > 330 || oy < 40 || oy > 210;
+          if (vora) linies += enllac(ox, oy, ox + d[0] * 0.6, oy + d[1] * 0.6, 1, 13, 0, false, true);
+          atoms += atom(ox, oy, 'O', 13);
+        });
+      });
+      si.forEach(function (p) { atoms += atom(p[0], p[1], 'Si', 19); });
+    } else {
+      var pts = [];
+      for (var y = 0; y < 3; y++) for (var x = 0; x < 4; x++) pts.push([60 + x * 80, 45 + y * 80, (x + y) % 2 ? b : a]);
+      pts.forEach(function (p) {
+        [[80, 0], [-80, 0], [0, 80], [0, -80]].forEach(function (d) {
+          var nx = p[0] + d[0], ny = p[1] + d[1];
+          var dins = nx >= 60 && nx <= 300 && ny >= 45 && ny <= 205;
+          if (dins) { if (d[0] > 0 || d[1] > 0) linies += enllac(p[0], p[1], nx, ny, 1, 18, 18); }
+          else linies += enllac(p[0], p[1], p[0] + d[0] * 0.4, p[1] + d[1] * 0.4, 1, 18, 0, false, true);
+        });
+        atoms += atom(p[0], p[1], p[2], 18);
+      });
+    }
+    return h + linies + atoms + '</svg>';
+  }
+
+  function enllacElec(s, ox) {
+    var e = T.perSimbol[s];
+    if (!e || esMetall(s) || !(ox > e.desaparellats)) return '';
+    return '<p class="nota">' + cap(art(e.nom)) + ' només té ' + e.desaparellats + (e.desaparellats === 1 ? ' electró desaparellat' : ' electrons desaparellats') + ' a l\'estat fonamental. Per fer servir la valència ' + ox +
+      ' n\'ha de desaparellar més. <button type="button" class="boto" data-elec-z="' + e.z + '">Mira-ho a «Electrons i valències»</button></p>';
+  }
+
+  function htmlDibuix(c) {
+    var h = '<section class="mol-pas"><h3><span class="num-pas">4</span> Com és per dins?</h3>';
+    var f = c.formula, svg = '', tipus = '', expl = '';
+    if (c.ionic) {
+      tipus = 'Cristall iònic';
+      svg = svgIonic(c);
+      var anio = c.n === 'OH' ? 'OH⁻' : io(c.n, c.nOx);
+      expl = '<p><strong>' + fsub(f) + ' no forma molècules.</strong> És un cristall amb milions d\'ions ' + io(c.p, c.pOx) + ' i ' + anio +
+        ' ordenats en una proporció fixa: <strong>' + c.cp + ' : ' + c.cn + '</strong>. La fórmula indica aquesta proporció; el requadre és la unitat fórmula, el grup d\'ions més petit amb càrrega total zero.</p>' +
+        '<p class="nota">Càrregues: ' + c.cp + ' · (' + signe(c.pOx) + ') + ' + c.cn + ' · (' + signe(c.nOx) + ') = ' + signe(c.cp * c.pOx) + ' ' + signe(c.cn * c.nOx) + ' = 0</p>';
+    } else if (XARXA_DIBUIX[f]) {
+      tipus = 'Xarxa covalent';
+      svg = svgXarxa(c.p, c.n);
+      if (f === 'SiO2') {
+        expl = '<p><strong>No hi ha molècules de SiO₂.</strong> Cada àtom de silici s\'uneix a 4 oxígens i cada oxigen a 2 silicis. Si comptes: per cada Si hi ha 4 · ½ = 2 O. Per això la fórmula és SiO₂, però indica una <strong>proporció</strong> (1 : 2), no una molècula.</p>' +
+          '<p>Tot el cristall és una única xarxa gegant d\'enllaços covalents: per això el quars i la sorra són tan durs i fonen a uns 1700 °C.</p>' +
+          '<p class="nota">Compara-ho amb el CO₂ (el carboni és just a sobre del silici): sí que forma molècules petites, O=C=O, i per això és un gas. <button type="button" class="boto" data-form-obrir="C|O|4">Veure el CO₂</button></p>' +
+          '<p class="nota">Dibuix pla: a la realitat cada Si és al centre d\'un tetràedre de 4 O, en 3D.</p>';
+      } else {
+        expl = '<p><strong>No hi ha molècules de ' + fsub(f) + '.</strong> Cada àtom s\'uneix a 4 àtoms de l\'altre element formant una xarxa gegant (el carborúndum, gairebé tan dur com el diamant). La fórmula indica la proporció 1 : 1.</p>' +
+          '<p class="nota">Dibuix pla: a la realitat la xarxa és en 3D.</p>';
+      }
+    } else if (XARXA_NOTA[f] || (c.cp > 1 && c.cn > 1 && !(c.cp === 2 && c.n === 'O' && c.cn > 1 && c.cn % 2 === 1 && (c.pOx - 1) % 2 === 0))) {
+      tipus = 'Xarxa covalent';
+      expl = '<p><strong>No forma molècules senzilles.</strong> ' + (XARXA_NOTA[f] ? cap(XARXA_NOTA[f]) + ': ' : '') + 'els àtoms s\'uneixen en una xarxa covalent gegant, com la sorra (SiO₂). La fórmula ' + fsub(f) + ' només indica la proporció d\'àtoms (' + c.cp + ' : ' + c.cn + ').</p>' +
+        '<p class="nota"><button type="button" class="boto" data-form-obrir="Si|O|4">Veure el dibuix del SiO₂</button></p>';
+    } else if (c.cp === 2 && c.n === 'O' && c.cn > 1) {
+      tipus = 'Molècula';
+      var t = (c.pOx - 1) / 2;
+      svg = svgPont(c.p, c.pOx, t);
+      expl = '<p>Cada molècula té <strong>2 àtoms ' + de(nom(c.p)) + ' i ' + c.cn + ' d\'oxigen</strong>, units per un oxigen que fa de pont. Cada ' + c.p + ' fa ' + (c.p === 'N' && c.pOx === 5 ? '4 enllaços (un d\'ells, datiu)' : c.pOx + ' enllaços') + '.</p>';
+      if (c.p === 'N' && c.pOx === 5) expl += '<p class="nota">La fletxa és un enllaç datiu: els dos electrons els posa el nitrogen. El nitrogen no pot fer 5 enllaços normals perquè no té orbitals 2d.</p>';
+      if (c.p === 'P' || c.p === 'As' || c.p === 'Sb') expl += '<p class="nota">A la realitat la molècula és el doble: ' + fsub(c.p + '4O' + (2 * c.cn)) + '. La fórmula ' + fsub(f) + ' és la simplificada.</p>';
+      expl += enllacElec(c.p, c.pOx);
+    } else {
+      tipus = 'Molècula';
+      var cent, lig, k, ordre;
+      if (c.cp === 1 && c.cn === 1) {
+        var vp = valElec(c.p), vn = valElec(c.n);
+        cent = vn >= vp ? c.n : c.p; lig = cent === c.n ? c.p : c.n; k = 1; ordre = c.pOx;
+      } else if (c.cp === 1) { cent = c.p; lig = c.n; k = c.cn; ordre = Math.abs(c.nOx); }
+      else { cent = c.n; lig = c.p; k = c.cp; ordre = Math.abs(c.pOx); }
+      var esCO = f === 'CO';
+      svg = svgMolecula(cent, lig, k, ordre, esCO);
+      var nomL = { 1: 'senzill', 2: 'doble', 3: 'triple' };
+      expl = '<p>Cada molècula de ' + fsub(f) + ' té exactament <strong>' + (k === 1 && cent !== lig ? '1 àtom ' + de(nom(c.p)) + ' i 1 ' + de(nom(c.n)) : '1 àtom ' + de(nom(cent)) + ' i ' + k + ' ' + de(nom(lig))) + '</strong>: la fórmula diu els àtoms que hi ha en una molècula.' +
+        (esCO ? ' L\'enllaç és triple (un d\'ells, datiu de l\'oxigen).' : ' Cada línia és un parell d\'electrons compartit; aquí l\'enllaç és ' + nomL[Math.min(ordre, 3)] + '.') + '</p>' +
+        '<p class="nota">Els parells de punts són parells d\'electrons de l\'àtom central que no formen enllaç (parells solitaris): fan que la molècula es dobli, com l\'aigua. Dibuix pla: la forma real és en 3D.</p>';
+      expl += enllacElec(cent, cent === c.p ? c.pOx : Math.abs(c.nOx));
+    }
+    h += '<p><span class="etiq">' + esc(tipus) + '</span></p>' + (svg ? '<div class="form-dibuix-marc">' + svg + '</div>' : '') + expl;
+    return h + '</section>';
+  }
+
+  function htmlExplicacio(c) {
+    var h = '<div class="form-expl"><p><strong>' + esc(TIPUS_NOM[c.tipus]) + '.</strong> ' + io(c.p, c.pOx) + ' + ' + io(c.n, c.nOx) + ' → ' + fsub(c.formula) + '</p>';
+    if (c.g > 1) h += '<p>Després de l\'intercanvi queda ' + fsub(c.formulaRaw) + ', que se simplifica a ' + fsub(c.formula) + '.</p>';
+    h += '<p>Comprovació: ' + sumaText(c) + '</p>' + taulaNoms(c) +
+      '<div class="accions"><button type="button" class="boto" data-form-obrir="' + esc(c.spec.p + '|' + c.spec.n + '|' + c.pOx) + '">Veure-ho pas a pas al constructor</button></div></div>';
+    return h;
+  }
+
+  function htmlExercici() {
+    var ex = F.ronda[F.i];
+    if (!ex) return '<p class="avis">No s\'han pogut generar exercicis.</p>';
+    var c = ex.c;
+    var h = '<section class="targeta"><div class="etiquetes"><span class="etiq">Dia ' + F.dia + ' · ' + (F.i + 1) + ' de ' + F.ronda.length + '</span>' +
+      '<span class="etiq">' + esc(TIPUS_NOM[c.tipus]) + '</span><span class="etiq">Encerts: ' + F.encerts + '</span>' +
+      (F.ratxa >= 3 ? '<span class="etiq reforc">Ratxa de ' + F.ratxa + '</span>' : '') + '</div>' +
+      '<div class="progres" aria-hidden="true"><div style="width:' + Math.round(F.i / F.ronda.length * 100) + '%"></div></div>';
+    if (ex.ctx) h += '<p class="context">' + esc(ex.ctx) + '</p>';
+    if (ex.kind === 'ox') {
+      h += '<p class="pregunta">Quin nombre d\'oxidació té ' + art(nom(c.p)) + ' a ' + fsub(c.formula) + '?</p>' +
+        '<p class="nota">Recorda: ' + (c.n === 'OH' ? 'el grup OH hi actua amb −1' : art(nom(c.n)) + ' hi actua amb ' + signe(c.nOx)) + ', i la suma dels nombres d\'oxidació ha de ser zero.</p>';
+    } else if (ex.kind === 'nom') {
+      h += '<p class="form-q">' + fsub(c.formula) + '</p><p class="pregunta">Com s\'anomena amb la nomenclatura ' + NOMENCLATURES[ex.k] + '?</p>';
+    } else if (ex.kind === 'formula') {
+      h += '<p class="pregunta">Escriu la fórmula de:</p><p class="form-q nom">' + esc(ex.nomMostrat) + '</p>';
+    } else {
+      h += '<p class="pregunta">Calcula la massa molar (g/mol) de:</p><p class="form-q nom">' + esc(ex.nomMostrat) + '</p>' +
+        '<p class="nota">Primer escriu-ne la fórmula. Fes servir masses arrodonides (Cl = 35,5; Cu = 63,5).</p>';
+    }
+    if (ex.opcions) {
+      h += '<div class="opcions" role="radiogroup">';
+      ex.opcions.forEach(function (o, i) {
+        var cls = '';
+        if (F.resolt) { if (o.ok) cls = ' correcta'; else if (i === F.triada) cls = ' incorrecta'; }
+        h += '<button type="button" class="opcio' + cls + '" role="radio" data-form-op="' + i + '" aria-checked="' + (F.triada === i) + '"' + (F.resolt ? ' disabled' : '') + '><span class="lletra">' + 'ABCD'.charAt(i) + '</span><span>' + esc(o.t) + '</span></button>';
+      });
+      h += '</div>';
+    } else {
+      var esMassa = ex.kind === 'massa';
+      h += '<div class="mol-fila"><input id="form-resposta" class="camp-text mol-input" autocomplete="off" ' +
+        (esMassa ? 'inputmode="decimal" aria-label="Massa molar en g/mol" placeholder="g/mol"' : 'autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Fórmula" placeholder="Ex.: Fe2O3, Ca(OH)2"') +
+        ' value="' + esc(F.resposta) + '"' + (F.resolt ? ' disabled' : '') + '></div>' +
+        (esMassa ? '' : '<p class="nota">Escriu els números normals: Fe2O3 es veurà com a Fe₂O₃.</p>');
+    }
+    if (!F.resolt) {
+      h += '<div class="accions"><button type="button" class="boto primari" id="form-comprovar">Comprovar</button></div>';
+    } else {
+      var correcta = ex.kind === 'ox' ? signe(c.pOx) : (ex.kind === 'nom' ? esc(c.noms[ex.k]) : (ex.kind === 'formula' ? fsub(c.formula) : dec(massaMolar(c, true)) + ' g/mol'));
+      h += '<div class="feedback ' + (F.ok ? 'ok' : 'ko') + '" role="status"><p class="veredicte">' + (F.ok ? 'Correcte!' : 'No és correcte') + '</p>' +
+        (F.motiu ? '<p>' + esc(F.motiu) + '</p>' : '') +
+        (F.ok ? '' : '<p>La resposta correcta és: <strong>' + correcta + '</strong></p>') +
+        (ex.kind === 'massa' ? '<p>' + textMassa(c) + '</p>' : '') + '</div>' + htmlExplicacio(c) +
+        '<div class="accions"><button type="button" class="boto primari" id="form-seguent">' + (F.i + 1 < F.ronda.length ? 'Següent' : 'Veure el resultat') + '</button></div>';
+    }
+    return h + '</section>';
+  }
+
+  function htmlResum() {
+    var tipus = Object.keys(F.errors);
+    var h = '<section class="targeta"><p class="eyebrow">Ronda acabada</p><h2>' + F.encerts + ' de ' + F.ronda.length + ' encerts</h2>';
+    h += tipus.length ? '<p>Per repassar: ' + tipus.map(function (t) { return esc(TIPUS_NOM[t]) + ' (' + F.errors[t] + ')'; }).join(', ') + '.</p>'
+      : '<p>Cap error en aquesta ronda.</p>';
+    h += '<div class="accions"><button type="button" class="boto primari" data-form-dia="' + F.dia + '">Una altra ronda del dia ' + F.dia + '</button>' +
+      (F.dia < 5 ? '<button type="button" class="boto" data-form-dia="' + (F.dia + 1) + '">Dia ' + (F.dia + 1) + '</button>' : '') +
+      '<button type="button" class="boto" data-form-mode="constructor">Anar al constructor</button></div></section>';
+    return h;
+  }
+
+  function htmlPractica() {
+    var h = '<section class="mol-pas"><h3>Pla de repàs: 5 dies</h3><p class="nota">Cada ronda té 10 exercicis: nombres d\'oxidació, de la fórmula al nom i del nom a la fórmula. Cada error s\'explica pas a pas.</p><div class="dies">';
+    DIES.forEach(function (d) {
+      h += '<button type="button" class="carta-missio dia" data-form-dia="' + d.n + '" aria-pressed="' + (F.dia === d.n) + '"><span class="carta-titol">Dia ' + d.n + '</span>' +
+        '<span class="carta-pregunta">' + esc(d.titol) + '</span><span class="nota">' + esc(d.desc) + '</span></button>';
+    });
+    h += '</div></section>';
+    if (!F.dia) return h;
+    return h + (F.acabada ? htmlResum() : htmlExercici());
+  }
+
+  function pintar() {
+    var cont = $('form');
+    if (!cont) return;
+    var h = '<header class="lema"><p class="eyebrow">Formulació inorgànica</p><h2>De la taula periòdica a la fórmula i al nom</h2>' +
+      '<p>Els nombres d\'oxidació diuen com es combinen els elements. Construeix fórmules pas a pas o practica amb el pla de repàs de 5 dies.</p></header>' +
+      '<div class="mol-commut"><button type="button" class="boto" data-form-mode="constructor" aria-pressed="' + (F.mode === 'constructor') + '">Constructor de fórmules</button>' +
+      '<button type="button" class="boto" data-form-mode="practica" aria-pressed="' + (F.mode === 'practica') + '">Practica: pla de 5 dies</button></div>';
+    h += F.mode === 'constructor' ? htmlConstructor() : htmlPractica();
+    cont.innerHTML = h;
+  }
+
+  function aDalt() { var c = $('form'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start' }); }
+  function anarA(vista) { if (window.MA_APP) window.MA_APP.mostrarVista(vista); }
+
+  function clic(el) {
+    if (el.hasAttribute('data-form-el')) {
+      var s = el.getAttribute('data-form-el');
+      if (F.a === s) F.a = null;
+      else if (F.b === s) F.b = null;
+      else if (!F.a) F.a = s;
+      else F.b = s;
+      F.pOx = null; pintar(); return true;
+    }
+    if (el.hasAttribute('data-form-ox')) { F.pOx = +el.getAttribute('data-form-ox'); pintar(); return true; }
+    if (el.id === 'form-esborrar') { F.a = null; F.b = null; F.pOx = null; pintar(); return true; }
+    if (el.hasAttribute('data-form-mode')) { F.mode = el.getAttribute('data-form-mode'); pintar(); aDalt(); return true; }
+    if (el.hasAttribute('data-form-dia')) { F.mode = 'practica'; F.dia = +el.getAttribute('data-form-dia'); novaRonda(); pintar(); aDalt(); return true; }
+    if (el.hasAttribute('data-form-op')) { if (!F.resolt) { F.triada = +el.getAttribute('data-form-op'); pintar(); } return true; }
+    if (el.id === 'form-comprovar') { var r = $('form-resposta'); if (r) F.resposta = r.value; comprovar(); return true; }
+    if (el.id === 'form-seguent') { F.i++; if (F.i >= F.ronda.length) F.acabada = true; netejarEx(); pintar(); aDalt(); return true; }
+    if (el.hasAttribute('data-form-obrir')) {
+      var p = el.getAttribute('data-form-obrir').split('|');
+      F.a = p[0]; F.b = p[1]; F.pOx = +p[2]; F.mode = 'constructor'; pintar(); aDalt(); return true;
+    }
+    if (el.hasAttribute('data-form-massa')) {
+      var q = el.getAttribute('data-form-massa').split('|');
+      if (window.MA_MOL) window.MA_MOL.carregar(q[0], (q[1] || '').toLowerCase());
+      anarA('mol'); return true;
+    }
+    if (el.hasAttribute('data-form-des')) {
+      var x = el.getAttribute('data-form-des');
+      F.mode = 'constructor';
+      if (!F.a || F.a === x) { F.a = x; F.b = null; }
+      else if (!F.b) F.b = x;
+      else { F.a = x; F.b = null; }
+      F.pOx = null; anarA('form'); return true;
+    }
+    return false;
+  }
+
+  document.addEventListener('input', function (ev) { if (ev.target && ev.target.id === 'form-resposta') F.resposta = ev.target.value; });
+  document.addEventListener('keydown', function (ev) {
+    if ((ev.key === 'Enter' || ev.keyCode === 13) && ev.target && ev.target.id === 'form-resposta') { ev.preventDefault(); F.resposta = ev.target.value; comprovar(); }
+  });
+
+  window.MA_FORM = { OX: OX, textOx: textOx, pintar: pintar, clic: clic, compost: compost, spec: spec, estat: F };
+  try { pintar(); } catch (err) { if (window.console) console.error('Missió Àtom (formulació):', err); }
+})();
+
+</script>
+<script>
+/* elec.js */
+/* MISSIÓ ÀTOM — Electrons i valències
+   Regla de Hund pas a pas, electrons desaparellats i magnetisme,
+   valències múltiples (promoció d'electrons i ions dels metalls de transició)
+   i comparació nitrogen / oxigen. ES5 per compatibilitat amb iPads antics. */
+(function () {
+  'use strict';
+  var C = window.MA_CIENCIA;
+  if (!C) return;
+  var T = C.taula;
+
+  var CAIXES = { s: 1, p: 3, d: 5, f: 7 };
+  var RAPIDS = ['C', 'N', 'O', 'F', 'P', 'S', 'Cl', 'Na', 'Mg', 'Cr', 'Mn', 'Fe', 'Cu', 'Zn'];
+  // Ions habituals dels metalls de transició (càrregues positives)
+  var IONS = {
+    Sc: [3], Ti: [2, 3, 4], V: [2, 3], Cr: [2, 3], Mn: [2, 3], Fe: [2, 3], Co: [2, 3], Ni: [2], Cu: [1, 2], Zn: [2],
+    Y: [3], Zr: [4], Ag: [1], Cd: [2], Pd: [2], Pt: [2, 4], Au: [1, 3], Hg: [2]
+  };
+
+  var S = { z: 16, subs: [], mode: '', estat: [], valencies: [], carrega: 0, ultim: null, missatge: '' };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function art(nom) { return (/^[aeiouàèéíòóúh]/i.test(nom) ? 'l\'' : 'el ') + nom; }
+  function de(nom) { return (/^[aeiouàèéíòóúh]/i.test(nom) ? 'd\'' : 'de ') + nom; }
+
+  function trobar(cfg, n, l) {
+    for (var i = 0; i < cfg.length; i++) if (cfg[i].n === n && cfg[i].l === l) return cfg[i];
+    return null;
+  }
+
+  // ---------- Subnivells de valència de l'element ----------
+  function carregar(z) {
+    var e = T.perZ[z];
+    if (!e) return;
+    S.z = z; S.ultim = null; S.missatge = ''; S.carrega = 0; S.promogut = false;
+    var p = e.posicio, n = e.nivellExtern, subs = [];
+    if (p.bloc === 'f') { S.mode = 'f'; S.subs = []; S.valencies = []; return; }
+    var s = trobar(e.config, n, 's');
+    subs.push({ n: n, l: 's', obj: s ? s.e : 0, e: 0 });
+    if (p.bloc === 'd') {
+      var d = trobar(e.config, n - 1, 'd');
+      subs.push({ n: n - 1, l: 'd', obj: d ? d.e : 0, e: 0 });
+      S.mode = 'ions';
+    } else if (p.bloc === 'p') {
+      var pp = trobar(e.config, n, 'p');
+      subs.push({ n: n, l: 'p', obj: pp ? pp.e : 0, e: 0 });
+      if (p.grup >= 14 && p.grup <= 17) {
+        if (n >= 3 && p.grup >= 15) { subs.push({ n: n, l: 'd', obj: 0, e: 0, extra: true }); S.mode = 'promocio'; }
+        else if (n === 2 && p.grup >= 15) S.mode = 'sense-d';
+        else S.mode = 'promocio';
+      } else S.mode = 'simple';
+    } else S.mode = 'simple';
+    S.subs = subs;
+    S.valencies = [];
+  }
+
+  function totalObj() { return S.subs.reduce(function (t, s) { return t + s.obj; }, 0); }
+  function totalAra() { return S.subs.reduce(function (t, s) { return t + s.e; }, 0); }
+  function ple() { return S.subs.length > 0 && S.subs.every(function (s) { return s.e === s.obj; }) && S.carrega === 0 && !S.promogut; }
+  function desaparellats() {
+    return S.subs.reduce(function (t, s) { return t + C.caixes(s).filter(function (c) { return c.length === 1; }).length; }, 0);
+  }
+
+  function omplir() { S.subs.forEach(function (s) { s.e = s.obj; }); S.promogut = false; S.carrega = 0; S.ultim = null; }
+  function buidar() { S.subs.forEach(function (s) { s.e = 0; }); S.promogut = false; S.carrega = 0; S.ultim = null; S.valencies = []; S.missatge = ''; }
+
+  // Afegeix un electró seguint l'ordre d'ompliment (Aufbau), i dins el subnivell la regla de Hund
+  function afegir() {
+    for (var i = 0; i < S.subs.length; i++) {
+      var s = S.subs[i];
+      if (s.e < s.obj) {
+        s.e++;
+        var nb = CAIXES[s.l];
+        S.ultim = { i: i, k: s.e <= nb ? s.e - 1 : s.e - nb - 1 };
+        if (nb === 1) S.missatge = s.e === 1 ? 'L\'orbital ' + s.n + 's rep el primer electró.' : 'Segon electró a l\'orbital ' + s.n + 's, amb espín oposat (principi de Pauli).';
+        else if (s.e <= nb) S.missatge = 'Regla de Hund: l\'electró ocupa una caixa buida del ' + s.n + s.l + ' amb el mateix espín. Així els electrons estan més separats i es repel·leixen menys.';
+        else S.missatge = 'Ja no queden caixes buides al ' + s.n + s.l + ': ara l\'electró s\'aparella, amb espín oposat (principi de Pauli).';
+        if (ple()) S.missatge += ' Configuració completa!';
+        return;
+      }
+    }
+  }
+
+  // Promoció: un electró d'una caixa aparellada salta a una caixa buida d'un subnivell superior del mateix nivell
+  function promocionar() {
+    var e = T.perZ[S.z];
+    // Primer els electrons aparellats del p, després els del s
+    var fonts = [];
+    ['p', 's'].forEach(function (l) { for (var i = 0; i < S.subs.length; i++) if (!S.subs[i].extra && S.subs[i].l === l) fonts.push(i); });
+    for (var f = 0; f < fonts.length; f++) {
+      var src = S.subs[fonts[f]];
+      if (src.e <= CAIXES[src.l]) continue; // no té electrons aparellats
+      for (var j = fonts[f] + 1; j < S.subs.length; j++) {
+        var dst = S.subs[j];
+        if (dst.e < CAIXES[dst.l]) {
+          src.e--; dst.e++;
+          S.promogut = true;
+          S.ultim = { i: j, k: dst.e - 1 };
+          var v = desaparellats();
+          if (S.valencies.indexOf(v) === -1) S.valencies.push(v);
+          S.missatge = 'Un electró del ' + src.n + src.l + ' salta al ' + dst.n + dst.l + '. Ara hi ha ' + v + ' electrons desaparellats: ' + art(e.nom) + ' pot formar ' + v + ' enllaços.';
+          return;
+        }
+      }
+    }
+    if (S.mode === 'sense-d') S.missatge = 'No hi ha cap caixa buida al nivell ' + e.nivellExtern + ': el subnivell 2d no existeix. Per això ' + art(e.nom) + ' no pot desaparellar més electrons.';
+    else S.missatge = 'Ja no queda cap electró aparellat per promocionar. Aquest és el màxim d\'enllaços: ' + desaparellats() + '.';
+  }
+
+  function ionsDe(sim) { return IONS[sim] || [2]; }
+
+  // Ions: els metalls de transició perden primer els electrons ns i després els (n−1)d
+  function treure() {
+    var e = T.perZ[S.z], max = Math.max.apply(null, ionsDe(e.simbol));
+    if (S.carrega >= max) { S.missatge = 'Ja has arribat a l\'ió més habitual amb més càrrega ' + de(e.nom) + '.'; return; }
+    var s = S.subs[0], d = S.subs[1];
+    if (s.e > 0) { s.e--; S.missatge = 'Surt un electró del ' + s.n + 's: és el més extern, encara que es va omplir abans que el ' + d.n + 'd.'; }
+    else if (d.e > 0) { d.e--; S.missatge = 'El ' + s.n + 's ja és buit: ara surt un electró del ' + d.n + 'd.'; }
+    else return;
+    S.carrega++; S.ultim = null;
+    if (s.e === 0 && (d.e === 5 || d.e === 10)) S.missatge += ' El ' + d.n + 'd queda ' + (d.e === 5 ? 'semiple (d⁵, un electró a cada caixa)' : 'ple (d¹⁰)') + ': un ió especialment estable.';
+  }
+
+  // ---------- Pintar ----------
+  function htmlCaixes(subs, opcions) {
+    opcions = opcions || {};
+    var h = '<div class="elec-caixes">';
+    subs.forEach(function (s, i) {
+      var cx = C.caixes(s);
+      h += '<div class="elec-sub' + (s.extra ? ' extra' : '') + '"><span class="subnivell-et">' + s.n + s.l + (s.e ? C.superindex(s.e) : '') + (s.extra && s.e === 0 ? ' (buit)' : '') + '</span><div class="caixes">';
+      cx.forEach(function (c, k) {
+        var nou = S.ultim && !opcions.estatic && S.ultim.i === i && S.ultim.k === k;
+        h += '<span class="caixa' + (c.length === 1 ? ' mig' : '') + (nou ? ' nou' : '') + '">' + (c || '&nbsp;') + '</span>';
+      });
+      h += '</div></div>';
+    });
+    if (opcions.fantasma) {
+      h += '<div class="elec-sub fantasma"><span class="subnivell-et">2d</span><div class="caixes">';
+      for (var k = 0; k < 5; k++) h += '<span class="caixa">&nbsp;</span>';
+      h += '</div><span class="elec-no">no existeix</span></div>';
+    }
+    return h + '</div>';
+  }
+
+  function xipsEstat() {
+    var u = desaparellats();
+    return '<div class="elec-dades">' +
+      '<span class="elec-xip">Electrons desaparellats: ' + u + '</span>' +
+      (u > 0
+        ? '<span class="elec-xip para">Paramagnètic: un imant l\'atrau</span>'
+        : '<span class="elec-xip">Diamagnètic: un imant no l\'atrau</span>') +
+      '</div>';
+  }
+
+  function selector() {
+    var h = '<div class="elec-rapids">';
+    RAPIDS.forEach(function (sim) {
+      var e = T.perSimbol[sim];
+      if (e) h += '<button type="button" class="boto" data-elec-z="' + e.z + '" aria-pressed="' + (e.z === S.z) + '">' + sim + '</button>';
+    });
+    h += '</div><label class="elec-sel">Un altre element: <select id="elec-sel">';
+    T.llista.forEach(function (e) {
+      if (e.posicio.bloc === 'f' || e.z > 86) return;
+      h += '<option value="' + e.z + '"' + (e.z === S.z ? ' selected' : '') + '>' + e.z + ' · ' + esc(e.nom) + ' (' + e.simbol + ')</option>';
+    });
+    return h + '</select></label>';
+  }
+
+  function seccioValencies(e) {
+    var u = desaparellats();
+    var h = '<section class="mol-pas"><h3><span class="num-pas">2</span> Per què pot tenir més d\'una valència?</h3>';
+    if (!ple() && !S.promogut && S.carrega === 0) {
+      return h + '<p class="nota">Primer omple totes les caixes al pas 1.</p></section>';
+    }
+    if (S.mode === 'promocio') {
+      if (!S.valencies.length) S.valencies.push(u);
+      h += '<p>Si un electró d\'una caixa aparellada salta a una caixa buida, en queden <strong>dos de desaparellats</strong> on abans no n\'hi havia cap. Cada electró desaparellat pot formar un enllaç.</p>' +
+        htmlCaixes(S.subs) + xipsEstat() +
+        '<div class="accions"><button type="button" class="boto primari" id="elec-promo">Promociona un electró</button>' +
+        '<button type="button" class="boto" id="elec-fonamental">Torna a l\'estat fonamental</button></div>' +
+        (S.missatge ? '<p class="elec-msg" aria-live="polite">' + esc(S.missatge) + '</p>' : '') +
+        '<p class="elec-valencies">Valències que has trobat: <strong>' + S.valencies.join(' · ') + '</strong></p>';
+      if (window.MA_FORM && window.MA_FORM.OX[e.simbol]) h += '<p class="nota">Nombres d\'oxidació ' + de(e.nom) + ' a la taula de formulació: ' + window.MA_FORM.textOx(e.simbol) + '.</p>';
+    } else if (S.mode === 'sense-d') {
+      h += '<p>Al nivell 2 només hi ha els subnivells 2s i 2p: <strong>no hi ha orbitals 2d</strong> on puguin saltar els electrons. Per això ' + art(e.nom) + ' només pot fer servir els ' + u + ' electrons desaparellats que ja té.</p>' +
+        htmlCaixes(S.subs, { fantasma: true }) + xipsEstat() +
+        '<div class="accions"><button type="button" class="boto primari" id="elec-promo">Prova de promocionar un electró</button></div>' +
+        (S.missatge ? '<p class="elec-msg" aria-live="polite">' + esc(S.missatge) + '</p>' : '') +
+        '<p class="nota">Compara-ho amb el seu veí de sota (' + T.perZ[e.z + 8].nom + ', ' + T.perZ[e.z + 8].simbol + '): <button type="button" class="boto" data-elec-z="' + (e.z + 8) + '">Mira\'l</button></p>';
+    } else if (S.mode === 'ions') {
+      var d = S.subs[1];
+      var ions = ionsDe(e.simbol);
+      var nomIo = S.carrega ? e.simbol + C.superindex((S.carrega > 1 ? S.carrega : '') + '+') : e.simbol + ' (àtom neutre)';
+      h += '<p>Els electrons ' + S.subs[0].n + 's i ' + d.n + 'd tenen energies molt semblants. Per això el metall pot perdre\'n més o menys i formar ions amb càrregues diferents: <strong>' +
+        ions.map(function (q) { return e.simbol + C.superindex((q > 1 ? q : '') + '+'); }).join(', ') + '</strong>.</p>' +
+        '<p class="elec-io">' + nomIo + (S.carrega && ions.indexOf(S.carrega) !== -1 ? ' <span class="elec-xip estable">ió habitual</span>' : '') + '</p>' +
+        htmlCaixes(S.subs) + xipsEstat() +
+        '<div class="accions"><button type="button" class="boto primari" id="elec-treure">Treu un electró</button>' +
+        '<button type="button" class="boto" id="elec-fonamental">Torna a l\'àtom neutre</button></div>' +
+        (S.missatge ? '<p class="elec-msg" aria-live="polite">' + esc(S.missatge) + '</p>' : '');
+    } else {
+      h += '<p>' + (e.posicio.grup === 18
+        ? cap1(art(e.nom)) + ' té la capa externa completa: cap electró desaparellat. Per això gairebé no reacciona.'
+        : 'Els electrons de la capa externa ' + de(e.nom) + ' es perden o es comparteixen tots junts: normalment té <strong>una sola valència</strong>.') + '</p>' +
+        '<p class="nota">Prova amb el sofre, el clor o el ferro per veure elements amb diverses valències.</p>' +
+        '<div class="accions"><button type="button" class="boto" data-elec-z="16">Sofre</button><button type="button" class="boto" data-elec-z="17">Clor</button><button type="button" class="boto" data-elec-z="26">Ferro</button></div>';
+    }
+    return h + '</section>';
+  }
+  function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  function seccioNO() {
+    var N = [{ n: 2, l: 's', e: 2 }, { n: 2, l: 'p', e: 3 }], O = [{ n: 2, l: 's', e: 2 }, { n: 2, l: 'p', e: 4 }];
+    return '<section class="mol-pas"><h3><span class="num-pas">3</span> Repte: per què costa més treure un electró al nitrogen que a l\'oxigen?</h3>' +
+      '<p>L\'oxigen és a la dreta del nitrogen i té més protons. S\'esperaria que retingués més els electrons, però passa el contrari.</p>' +
+      '<div class="elec-compara">' +
+        '<div class="elec-cas"><strong>Nitrogen (N) · 2p³</strong>' + htmlCaixes(N, { estatic: true }) + '<p class="nota">Energia d\'ionització: 1402 kJ/mol</p></div>' +
+        '<div class="elec-cas"><strong>Oxigen (O) · 2p⁴</strong>' + htmlCaixes(O, { estatic: true }) + '<p class="nota">Energia d\'ionització: 1314 kJ/mol</p></div>' +
+      '</div>' +
+      '<p><strong>Clau:</strong> el nitrogen té un electró a cada caixa del 2p (subnivell semiple, molt estable). L\'oxigen té una caixa amb dos electrons que es repel·leixen: un d\'ells surt més fàcilment.</p>' +
+    '</section>';
+  }
+
+  function pintar() {
+    var cont = $('elec');
+    if (!cont) return;
+    var e = T.perZ[S.z];
+    var h = '<section class="targeta"><p class="eyebrow">Pregunta que importa</p><h2>Per què el sofre pot formar 2, 4 o 6 enllaços i l\'oxigen només 2?</h2>' +
+      '<p class="nota">Tria un element, omple les seves caixes d\'orbitals electró a electró i descobreix-ho.</p>' + selector() + '</section>';
+    if (S.mode === 'f') {
+      h += '<section class="mol-pas"><p>Els lantànids i actínids omplen orbitals f: consulta la seva configuració a la fitxa de la taula periòdica.</p></section>';
+      cont.innerHTML = h; return;
+    }
+    h += '<section class="mol-pas"><h3><span class="num-pas">1</span> Omple les caixes ' + de(e.nom) + ' (' + e.simbol + ')</h3>' +
+      '<p class="nota">Només es mostren els electrons de valència (' + totalObj() + '), els que participen en els enllaços. Cada caixa és un orbital.</p>';
+    if (S.promogut || S.carrega) {
+      h += '<p class="nota">Ara estàs fent servir el pas 2. <button type="button" class="boto" id="elec-fonamental">Torna a l\'estat fonamental</button></p>';
+    } else {
+      h += htmlCaixes(S.subs.filter(function (s) { return !s.extra; })) + xipsEstat() +
+        '<div class="accions">' +
+          '<button type="button" class="boto primari" id="elec-afegir"' + (totalAra() >= totalObj() ? ' disabled' : '') + '>Afegeix un electró</button>' +
+          '<button type="button" class="boto" id="elec-omplir">Omple-ho tot</button>' +
+          '<button type="button" class="boto" id="elec-buidar">Buida</button>' +
+        '</div>' +
+        (S.missatge && !S.promogut ? '<p class="elec-msg" aria-live="polite">' + esc(S.missatge) + '</p>' : '') +
+        '<p class="nota">Paramagnètic: té electrons desaparellats i un imant l\'atrau (com l\'oxigen líquid). Diamagnètic: tots els electrons aparellats. Es refereix a l\'àtom aïllat.</p>';
+    }
+    h += '</section>' + seccioValencies(e) + seccioNO();
+    cont.innerHTML = h;
+  }
+
+  function clic(el) {
+    if (el.hasAttribute('data-elec-z')) {
+      carregar(+el.getAttribute('data-elec-z'));
+      if (window.MA_APP && $('vista-elec') && $('vista-elec').hidden) window.MA_APP.mostrarVista('elec');
+      else pintar();
+      return true;
+    }
+    if (el.id === 'elec-afegir') { afegir(); pintar(); return true; }
+    if (el.id === 'elec-omplir') { omplir(); S.missatge = 'Configuració completa!'; pintar(); return true; }
+    if (el.id === 'elec-buidar') { buidar(); pintar(); return true; }
+    if (el.id === 'elec-promo') { if (!S.promogut && !S.valencies.length) S.valencies.push(desaparellats()); promocionar(); pintar(); return true; }
+    if (el.id === 'elec-treure') { treure(); pintar(); return true; }
+    if (el.id === 'elec-fonamental') { omplir(); S.valencies = []; S.missatge = ''; pintar(); return true; }
+    return false;
+  }
+
+  document.addEventListener('change', function (ev) {
+    if (ev.target && ev.target.id === 'elec-sel') { carregar(+ev.target.value); pintar(); }
+  });
+
+  window.MA_ELEC = { pintar: pintar, clic: clic, carregar: carregar, estat: S, desaparellats: desaparellats, afegir: afegir, promocionar: promocionar, treure: treure, omplir: omplir };
+  try { carregar(16); } catch (err) { if (window.console) console.error('Missió Àtom (electrons):', err); }
+})();
+
+</script>
+<script>
 /* app.js */
 /* MISSIÓ ÀTOM — Interfície: navegació, taula i fitxes dels elements.
    El motor de les missions és a joc.js.
@@ -2295,12 +3947,15 @@ window.MA_GENERADORS = [
   // 1. NAVEGACIÓ ENTRE VISTES
   // =====================================================================
   function mostrarVista(nom) {
-    var vistes = ['taula', 'missions'];
+    var vistes = ['taula', 'missions', 'mol', 'form', 'elec'];
     vistes.forEach(function (v) {
       $('vista-' + v).hidden = v !== nom;
       $('tab-' + v).setAttribute('aria-selected', v === nom ? 'true' : 'false');
     });
     if (nom === 'missions' && window.MA_JOC) { window.MA_JOC.pintar(); }
+    if (nom === 'mol' && window.MA_MOL) { window.MA_MOL.pintar(); }
+    if (nom === 'form' && window.MA_FORM) { window.MA_FORM.pintar(); }
+    if (nom === 'elec' && window.MA_ELEC) { window.MA_ELEC.pintar(); }
     try { history.replaceState(null, '', '#' + nom); } catch (e) { /* sense historial */ }
     window.scrollTo(0, 0);
   }
@@ -2333,7 +3988,7 @@ window.MA_GENERADORS = [
       '<div class="gran"><small>' + e.z + '</small>' + e.simbol + '</div>' +
       '<div class="nom-resum">' + esc(cap(e.nom)) + '</div>' +
       '<div class="cfg-resum">' + esc(e.configAbreujada) + '</div>' +
-      '<div class="fam-resum">' + esc(e.familiaInfo.nom) + '</div>' +
+      '<div class="fam-resum">' + esc(e.familiaInfo.nom) + ' · massa atòmica ' + esc(e.massa.charAt(0) === '[' ? e.massa : num(e.massa) + ' u') + '</div>' +
       '<button type="button" class="resum-boto" id="resum-boto">Veure la fitxa completa</button>';
   }
 
@@ -2433,14 +4088,20 @@ window.MA_GENERADORS = [
         '<p class="nota">Cada caixa és un orbital. Màxim 2 electrons per orbital, amb espins oposats ↑↓ (principi d\'exclusió de Pauli). ' +
         'En un subnivell, primer un electró a cada caixa amb el mateix espín (regla de Hund). Els subnivells s\'omplen per ordre d\'energia (principi d\'Aufbau). ' +
         'Electrons desaparellats: <strong>' + e.desaparellats + '</strong>.</p>' +
+        (e.posicio.bloc !== 'f' && e.z <= 86 ? '<button type="button" class="boto" data-elec-z="' + e.z + '">Omple les caixes pas a pas i descobreix les valències</button>' : '') +
       '</section>' +
 
       '<div class="blocs">' +
         '<section class="bloc"><h3>Propietats</h3><dl class="dades">' +
           '<dt>Massa atòmica</dt><dd>' + esc(massa) + '</dd>' +
+          (e.massa.charAt(0) === '[' ? '' : '<dt>Massa molar</dt><dd>' + num(e.massa) + ' g/mol</dd>') +
+          (window.MA_FORM && window.MA_FORM.OX[e.simbol] ? '<dt>Nombres d\'oxidació</dt><dd>' + window.MA_FORM.textOx(e.simbol) + '</dd>' : '') +
           '<dt>Estat a 25 °C</dt><dd>' + esc(e.estatText) + '</dd>' +
           '<dt>Electronegativitat</dt><dd>' + en + '</dd>' +
         '</dl>' +
+        (e.massa.charAt(0) === '[' ? '' : '<p class="nota">Un àtom ' + (/^[aeiouàèéíòóúh]/i.test(e.nom) ? 'd\'' : 'de ') + esc(e.nom) + ' té una massa de ' + num(e.massa) + ' u; un mol d\'àtoms (6,022 · 10²³ àtoms) pesa ' + num(e.massa) + ' g.</p>') +
+        '<button type="button" class="boto" data-afegir-mol="' + e.simbol + '">Construir una molècula amb ' + e.simbol + '</button>' +
+        (window.MA_FORM && window.MA_FORM.OX[e.simbol] ? ' <button type="button" class="boto" data-form-des="' + e.simbol + '">Formular amb ' + e.simbol + '</button>' : '') +
         '<p class="nota">' + esc(e.familiaInfo.propietats) + '</p>' +
         (e.dada ? '<p>' + esc(e.dada) + '</p>' : '') +
         '</section>' +
@@ -2468,6 +4129,9 @@ window.MA_GENERADORS = [
       if (el.id === 'resum-boto') { var f = $('fitxa'); if (f.scrollIntoView) f.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       if (el.hasAttribute('data-vista')) { mostrarVista(el.getAttribute('data-vista')); return; }
       if (el.hasAttribute('data-obrir')) { mostrarVista('taula'); seleccionar(+el.getAttribute('data-obrir'), true); return; }
+      if (window.MA_ELEC && window.MA_ELEC.clic(el)) return;
+      if (window.MA_FORM && window.MA_FORM.clic(el)) return;
+      if (window.MA_MOL && window.MA_MOL.clic(el)) return;
       if (window.MA_JOC) window.MA_JOC.clic(el);
     } catch (err) {
       if (window.console) console.error('Missió Àtom:', err);
@@ -2482,6 +4146,9 @@ window.MA_GENERADORS = [
     seleccionar(1, false);
     if (window.MA_JOC) window.MA_JOC.pintar();
     if (location.hash === '#missions') mostrarVista('missions');
+    if (location.hash === '#mol') mostrarVista('mol');
+    if (location.hash === '#form') mostrarVista('form');
+    if (location.hash === '#elec') mostrarVista('elec');
   } catch (err) {
     if (window.console) console.error('Missió Àtom:', err);
   }
@@ -2491,5 +4158,3 @@ window.MA_GENERADORS = [
 
 </body>
 </html>
-
-</body></html>
