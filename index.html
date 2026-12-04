@@ -3793,8 +3793,14 @@ window.MA_GENERADORS = [
     return h + '</div>';
   }
 
-  function xipsEstat() {
-    var u = desaparellats();
+  function xipsEstat(omplint) {
+    var u = desaparellats(), ara = totalAra(), obj = totalObj();
+    if (omplint && ara < obj) {
+      return '<div class="elec-dades">' +
+        '<span class="elec-xip para">Electrons: ' + ara + ' de ' + obj + ' · encara ' + (obj - ara === 1 ? 'en falta 1' : 'en falten ' + (obj - ara)) + '</span>' +
+        '<span class="elec-xip">Desaparellats per ara: ' + u + '</span>' +
+        '</div><p class="nota">Encara no està ple: el nombre de desaparellats canviarà. Les valències es miren quan hi ha tots els electrons.</p>';
+    }
     return '<div class="elec-dades">' +
       '<span class="elec-xip">Electrons desaparellats: ' + u + '</span>' +
       (u > 0
@@ -3887,7 +3893,7 @@ window.MA_GENERADORS = [
     if (S.promogut || S.carrega) {
       h += '<p class="nota">Ara estàs fent servir el pas 2. <button type="button" class="boto" id="elec-fonamental">Torna a l\'estat fonamental</button></p>';
     } else {
-      h += htmlCaixes(S.subs.filter(function (s) { return !s.extra; })) + xipsEstat() +
+      h += htmlCaixes(S.subs.filter(function (s) { return !s.extra; })) + xipsEstat(true) +
         '<div class="accions">' +
           '<button type="button" class="boto primari" id="elec-afegir"' + (totalAra() >= totalObj() ? ' disabled' : '') + '>Afegeix un electró</button>' +
           '<button type="button" class="boto" id="elec-omplir">Omple-ho tot</button>' +
